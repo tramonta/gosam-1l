@@ -2206,7 +2206,7 @@ contains
         out=zero
         aa=m12/p2in
         bb=p2in/m12
-        out(0)=-aa/p2in+cone/2d0/p2in-(aa-cone)*log(cone-bb)*aa/p2in
+        out(0)=-aa/p2in+cone/2d0/p2in-(aa-cone)*log(cone-bb-ii*1d-30)*aa/p2in
       end subroutine b1pp0m
       subroutine b1avo(p2in,m02in,m12in,out)
         implicit none
@@ -2337,7 +2337,7 @@ contains
         
         qda= p2
         qdb=-(p2-m02+m12)
-        qdc=+m12 + ii*eps
+        qdc=+m12 - ii*eps
         
         call q0qcroots(qda,qdb,qdc,qdr1,qdr2,cquad1,cquad2)
         
@@ -2832,7 +2832,7 @@ contains
              else
                 m02 = m02
              endif
-              b0peps(0) = conjg(- m02*log(cone-p2/m02)/(p2**2)-cone/p2)
+              b0peps(0) = - m02*log(cone-p2/m02)/(p2**2)-cone/p2
           else
               b0peps(0) = - m02*log(cone-p2/m02)/(p2**2)-cone/p2
           endif
