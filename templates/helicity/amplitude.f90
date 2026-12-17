@@ -1,4 +1,4 @@
-[% ' vim: ts=3:sw=3:expandtab:syntax=golem
+[% ' vim: ts=3:sw=3:expandtab:syntax=gosam
  %]module    [% process_name asprefix=\_ %]amplitudeh[% helicity %]
    use [% process_name asprefix=\_ %]config, only: ki, &
        & reduction_interoperation
@@ -12,10 +12,6 @@
       @if extension samurai %]
    use precision, only: ki_sam => ki
    use [% process_name asprefix=\_ %]samuraih[% helicity %][%
-      @end @if %][%
-      @if extension golem95 %]
-   use precision_golem, only: ki_gol => ki
-   use [% process_name asprefix=\_ %]golem95h[% helicity %][%
       @end @if %][%
       @if extension ninja %]
    use ninjago_module, only: ki_nin
@@ -295,22 +291,6 @@ subroutine     evaluate_group[% grp %](scale2,samplitude,ok)
    use [% process_name asprefix=\_ %]config, only: &
       & logfile, debug_nlo_diagrams
    use [% process_name asprefix=\_ %]globalsl1, only: epspow[%
-      @if extension golem95 %]
-   use parametre, only: mu2_scale_par
-   use form_factor_type, only: form_factor
-   use [% process_name asprefix=\_ %]golem95h[% helicity
-       %], only: reconstruct_golem95 => reconstruct_group
-   use [% process_name asprefix=\_ %]groups, only: contract_golem95[%
-         @if extension pjfry %], contract_pjfry[%
-         @end @if %][%
-         @if extension samurai %], &
-      & global_coeffs => coeffs_group[% grp %], &
-      & reduce_numetens => reduce_numetens_group[% grp %][%
-         @end @if %][%
-         @if extension pjfry %]
-   use [% process_name asprefix=\_ %]precision_pjfry, only: ki_pjf[%
-         @end @if %][%
-      @end @if %][%
       @if extension samurai %]
    use [% process_name asprefix=\_ %]samuraih[% helicity
       %], only: samurai_reduce => reduce_group[% grp %]
@@ -328,18 +308,9 @@ subroutine     evaluate_group[% grp %](scale2,samplitude,ok)
       @else %]
    complex(ki)[%
       @end @if %], dimension(-2:0), intent(out) :: samplitude[%
-      @if extension golem95 %]
-   type(tensrec_info_group[% grp %]), target :: coeffs
-   type(form_factor) :: gres[%
-         @if extension pjfry %]
-   integer :: ep
-   complex(ki_pjf) :: pjres[%
-         @end @if %][%
-      @end @if %][%
       @if extension samurai %]
    complex(ki_sam), dimension(-2:0) :: tot
-   complex(ki_sam) :: totr
-   logical :: samurai_ok[% @else
+   complex(ki_sam) :: totr[% @else
      %][% @if extension ninja %]
    complex(ki_nin), dimension(-2:0) :: tot
    complex(ki_nin) :: totr[%
@@ -359,22 +330,6 @@ subroutine     evaluate_group[% grp %](scale2,samplitude,ok)
       samplitude(:) = cmplx(real(tot(:), ki_sam), aimag(tot(:)), ki)[%
          @end @if %][%
       @end @if %][%
-      @if extension golem95 %]
-   case(1) ! use Golem95 only
-      call reconstruct_golem95(coeffs)
-      mu2_scale_par = real(scale2, ki_gol)
-      gres = contract_golem95(coeffs)[%
-         @if generate_lo_diagrams %]
-      samplitude(-2) = 2.0_ki * real(gres%A, ki)
-      samplitude(-1) = 2.0_ki * real(gres%B, ki)
-      samplitude( 0) = 2.0_ki * real(gres%C, ki)[%
-         @else %]
-      samplitude(-2) = cmplx(real(gres%A, ki_gol), aimag(gres%A), ki)
-      samplitude(-1) = cmplx(real(gres%B, ki_gol), aimag(gres%B), ki)
-      samplitude( 0) = cmplx(real(gres%C, ki_gol), aimag(gres%C), ki)[%
-         @end @if %]
-      ok = .true.[%
-      @end @if %][%      
       @if extension ninja %]
    case(2) ! use Ninja only
       call ninja_reduce(real(scale2, ki_nin), tot, totr, ok)[%
@@ -382,140 +337,6 @@ subroutine     evaluate_group[% grp %](scale2,samplitude,ok)
       samplitude(:) = 2.0_ki * real(tot(:), ki)[%
          @else %]
       samplitude(:) = cmplx(real(tot(:), ki_nin), aimag(tot(:)), ki)[%
-         @end @if %][%
-      @end @if %][%
-         @if extension pjfry %]
-   case(3) ! use PJFry only
-      call reconstruct_golem95(coeffs)[%
-            @if generate_lo_diagrams %]
-      do ep=0,2
-         pjres = contract_pjfry(coeffs, scale2, ep)
-         samplitude(-ep) = 2.0_ki * real(pjres, ki)
-      end do[%
-            @else %]
-      do ep=0,2
-         pjres = contract_pjfry(coeffs, scale2, ep)
-         samplitude(-ep) = cmplx(real(pjres, ki_pjf), aimag(pjres), ki)
-      end do[%
-            @end @if %]
-      ok = .true.[%
-      @end @if %][%
-      @if extension samurai %][%
-         @if extension golem95 %]
-   ! Modes which require Golem95 and Samurai
-   case(20) ! Try Samurai first, use Golem95 is samurai fails
-      call samurai_reduce(real(scale2, ki_sam), tot, totr, samurai_ok)
-      if(samurai_ok) then[%
-            @if generate_lo_diagrams %]
-         samplitude(:) = 2.0_ki * real(tot(:), ki)[%
-            @else %]
-         samplitude(:) = cmplx(real(tot(:), ki_sam), aimag(tot(:)), ki)[%
-            @end @if %]
-         ok = .true.
-      else
-         call reconstruct_golem95(coeffs)
-         mu2_scale_par = real(scale2, ki_gol)
-         gres = contract_golem95(coeffs)[%
-            @if generate_lo_diagrams %]
-         samplitude(-2) = 2.0_ki * real(gres%A, ki)
-         samplitude(-1) = 2.0_ki * real(gres%B, ki)
-         samplitude( 0) = 2.0_ki * real(gres%C, ki)[%
-            @else %]
-         samplitude(-2) = cmplx(real(gres%A, ki_gol), aimag(gres%A), ki)
-         samplitude(-1) = cmplx(real(gres%B, ki_gol), aimag(gres%B), ki)
-         samplitude( 0) = cmplx(real(gres%C, ki_gol), aimag(gres%C), ki)[%
-            @end @if %]
-         ok = .true.
-      end if
-   case(30) ! Tensorial Reconstruction + Samurai on numetens
-      call reconstruct_golem95(coeffs)
-      global_coeffs => coeffs
-      call reduce_numetens(real(scale2, ki_sam), tot, totr, ok)[%
-            @if generate_lo_diagrams %]
-      samplitude(:) = 2.0_ki * real(tot(:), ki)[%
-            @else %]
-      samplitude(:) = cmplx(real(tot(:), ki_sam), aimag(tot(:)), ki)[%
-            @end @if %]
-      nullify(global_coeffs)
-   case(40) ! Tensorial Reconstruction + Samurai on numetens
-           ! + Golem95 on failure
-      call reconstruct_golem95(coeffs)
-      global_coeffs => coeffs
-      call reduce_numetens(real(scale2, ki_sam), tot, totr, samurai_ok)
-      if(samurai_ok) then[%
-            @if generate_lo_diagrams %]
-         samplitude(:) = 2.0_ki * real(tot(:), ki)[%
-            @else %]
-         samplitude(:) = cmplx(real(tot(:), ki_sam), aimag(tot(:)), ki)[%
-            @end @if %]
-         ok = .true.
-      else
-         mu2_scale_par = real(scale2, ki_gol)
-         gres = contract_golem95(coeffs)[%
-            @if generate_lo_diagrams %]
-         samplitude(-2) = 2.0_ki * real(gres%A, ki)
-         samplitude(-1) = 2.0_ki * real(gres%B, ki)
-         samplitude( 0) = 2.0_ki * real(gres%C, ki)[%
-            @else %]
-         samplitude(-2) = cmplx(real(gres%A, ki_gol), aimag(gres%A), ki)
-         samplitude(-1) = cmplx(real(gres%B, ki_gol), aimag(gres%B), ki)
-         samplitude( 0) = cmplx(real(gres%C, ki_gol), aimag(gres%C), ki)[%
-            @end @if %]
-         ok = .true.
-      end if[%
-            @if extension pjfry %]
-   ! Modes which require Golem95, PJFry and Samurai
-   case(12) ! Try Samurai first, use PJFry is samurai fails
-      call samurai_reduce(real(scale2, ki_sam), tot, totr, samurai_ok)
-      if(samurai_ok) then[%
-               @if generate_lo_diagrams %]
-         samplitude(:) = 2.0_ki * real(tot(:), ki)[%
-               @else %]
-         samplitude(:) = cmplx(real(tot(:), ki_sam), aimag(tot(:)), ki)[%
-               @end @if %]
-         ok = .true.
-      else
-         call reconstruct_golem95(coeffs)[%
-               @if generate_lo_diagrams %]
-         do ep=0,2
-            pjres = contract_pjfry(coeffs, scale2, ep)
-            samplitude(-ep) = 2.0_ki * real(pjres, ki)
-         end do[%
-               @else %]
-         do ep=0,2
-            pjres = contract_pjfry(coeffs, scale2, ep)
-            samplitude(-ep) = cmplx(real(pjres, ki_pjf), aimag(pjres), ki)
-         end do[%
-               @end @if %]
-         ok = .true.
-      end if
-   case(14) ! Tensorial Reconstruction + Samurai on numetens
-           ! + PJFry on failure
-      call reconstruct_golem95(coeffs)
-      global_coeffs => coeffs
-      call reduce_numetens(real(scale2, ki_sam), tot, totr, samurai_ok)
-      if(samurai_ok) then[%
-               @if generate_lo_diagrams %]
-         samplitude(:) = 2.0_ki * real(tot(:), ki)[%
-               @else %]
-         samplitude(:) = cmplx(real(tot(:), ki_sam), aimag(tot(:)), ki)[%
-               @end @if %]
-         ok = .true.
-      else[%
-               @if generate_lo_diagrams %]
-         do ep=0,2
-            pjres = contract_pjfry(coeffs, scale2, ep)
-            samplitude(-ep) = 2.0_ki * real(pjres, ki)
-         end do[%
-               @else %]
-         do ep=0,2
-            pjres = contract_pjfry(coeffs, scale2, ep)
-            samplitude(-ep) = cmplx(real(pjres, ki_pjf), aimag(pjres), ki)
-         end do[%
-               @end @if %]
-         ok = .true.
-      end if[%
-            @end @if %][%
          @end @if %][%
       @end @if %]
    case default
@@ -530,20 +351,6 @@ subroutine     evaluate_group[% grp %](scale2,samplitude,ok)
       @if extension ninja %]with[%
       @else %]without[%
       @end @if %] support for Ninja."
-      print*, "* This code was generated [%
-      @if extension golem95 %]with[%
-      @else %]without[%
-      @end @if %] support for Golem95."[%
-      @if extension golem95 %]
-      print*, "* This code was generated [%
-         @if extension pjfry %]with[%
-         @else %]without[%
-         @end @if %] support for PJFry."[%
-      @else %][%
-         @if extension pjfry %]
-      print*, "* PJFry cannot be used without the extension 'golem95'"[%
-         @end @if %][%
-      @end @if %]
    end select
 
    if(debug_nlo_diagrams) then[%

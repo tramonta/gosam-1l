@@ -14,7 +14,7 @@ program test
 ! The finite part is printed but not compared: there is no independent
 ! reference for it.
 use eepp_config, only: ki, nlo_prefactors
-use eepp_matrix, only: initgolem, exitgolem, samplitude, ir_subtraction
+use eepp_matrix, only: initgosam, exitgosam, samplitude, ir_subtraction
 use eepp_model, only: me, mW, e
 implicit none
 
@@ -42,7 +42,7 @@ channels = (/ logf, 6 /)
 open(file="test.log", unit=logf)
 success = .true.
 
-call initgolem()
+call initgosam()
 nlo_prefactors = 0
 
 do ipt = 1, 2
@@ -81,7 +81,7 @@ do ipt = 1, 2
    call check(d .le. eps_dpole, "ir_subtraction, double pole", d)
 end do
 
-call exitgolem()
+call exitgosam()
 
 if (success) then
    write(unit=logf,fmt="(A15)") "@@@ SUCCESS @@@"

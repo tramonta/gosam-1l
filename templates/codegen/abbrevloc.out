@@ -1,4 +1,4 @@
-%=$[% ' vim: syntax=golem
+%=$[% ' vim: syntax=gosam
 %]module     [$ process_name asprefix=\_
 	$][% output.file match=".*/([^/.]*)\\.f90" format="%s" %]
    use [$ process_name asprefix=\_ $]config, only: ki

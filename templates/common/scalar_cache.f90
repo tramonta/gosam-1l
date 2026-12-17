@@ -1,4 +1,4 @@
-[%' vim: sw=3:syntax=golem
+[%' vim: sw=3:syntax=gosam
 
 '%]module     [% process_name asprefix=\_ %]scalar_cache[%
 @if extension samurai %]

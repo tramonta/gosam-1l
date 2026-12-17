@@ -1,0 +1,4 @@
+# created by setup.py
+*.egg-info/
+__pycache__/
+*.pyc

@@ -258,4 +258,4 @@ SetAngle(1-SW**2=CW**2).
 SetEM(A,EE).
 CheckHerm.
 
-read golem_fmt.
+read gosam_fmt.

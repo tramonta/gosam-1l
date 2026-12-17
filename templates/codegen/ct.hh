@@ -1,4 +1,4 @@
-[% ' vim:ts=3:sw=3:expandtab:syntax=golem
+[% ' vim:ts=3:sw=3:expandtab:syntax=gosam
    '
    '
    '

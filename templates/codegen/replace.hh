@@ -1,4 +1,4 @@
-[% ' # vim: ts=3:sw=3:syntax=golem
+[% ' # vim: ts=3:sw=3:syntax=gosam
 %]* vim[% ' %]: syntax=form
 #procedure subscriptreplace(INRANK)
 AutoDeclare S Vec;

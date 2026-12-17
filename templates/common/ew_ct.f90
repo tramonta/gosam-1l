@@ -1,4 +1,4 @@
-[%' vim: syntax=golem
+[%' vim: syntax=gosam
 '%]module     [% process_name asprefix=\_ %]_ew_ct  
       implicit none
       complex*16, dimension(1:2) :: ddrr

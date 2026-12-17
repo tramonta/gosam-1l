@@ -1,0 +1,9 @@
+# Built and downloaded by gosam.py (gosam/util/dependencies.py)
+/downloads/
+/build/
+/bin/
+/lib/
+/include/
+/share/
+/install.log
+/dependencies.conf

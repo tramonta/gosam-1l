@@ -1,7 +1,7 @@
 program test
    use yyyy_config, only: ki
    use yyyy_kinematics, only: dotproduct
-   use yyyy_matrix, only: samplitude, initgolem, exitgolem
+   use yyyy_matrix, only: samplitude, initgosam, exitgosam
    use yyyy_rambo, only: ramb
    use yyyy_model, only: me
 
@@ -39,7 +39,7 @@ program test
 
    !me = 0.0_ki
 
-   call initgolem()
+   call initgosam()
 
    call random_seed
 
@@ -99,7 +99,7 @@ program test
       end do
    end do
 
-   call exitgolem()
+   call exitgosam()
 
 
    if (success) then

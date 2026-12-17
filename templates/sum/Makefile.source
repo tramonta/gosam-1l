@@ -1,4 +1,4 @@
-[%' vim: syntax=golem
+[%' vim: syntax=gosam
     This template defines the Makefile.source that goes under
     <process_dir>/sum/
     It is similar to that of <process_dir>/helicity*/
@@ -31,9 +31,6 @@ DIAGRAMS_VIRT=[%
 @case implicit explicit off %][%
    @for elements topolopy.keep.virt %] \
 	d[%$_%]l1.f90[%
-	   @if internal GENERATE_DERIVATIVES %] \
-	d[%$_%]l1d.f90[%
-      @end @if %][%
    @if extension ninja %] \
     d[%$_%]l131.f90 \
     d[%$_%]l132.f90 \
@@ -88,12 +85,6 @@ d[%$_%]l1.prc:
 		-D DIAG=[%$_%] \
 		-D LOOPS=1 \
                 -D OUTFILE=d[%$_%]l1 \[%
-@if internal GENERATE_DERIVATIVES %]
-      -D RANK=[% rank %] \[%
-         @if internal DERIVATIVES_AT_ZERO %]
-      -D DERIVATIVESATZERO=1 \[%
-         @end @if %][%
-@end @if%][%
 @if internal GENERATE_NINJA_TRIPLE %]
       -D RANK=[% rank %] \
       -D LOOPSIZE=[% loopsize diagram=$_ %] \[%
@@ -116,56 +107,10 @@ d[%$_%]l1.txt: d[%$_%]l1.prc
 	@$(FORM) $(FORM_OPT) \
 		-D OUTFILE=d[%$_%]l1 \
 		-D DIAG=[%$_%] \
-		-D RANK=[% rank %][%
-			@if internal DERIVATIVES_AT_ZERO %] \
-		-D DERIVATIVESATZERO=1[%
-			@end @if %] \
+		-D RANK=[% rank %] \
 		../codegen/finaloptimization.frm[%
 	   @select abbrev.level @case diagram %]
-[% @if internal GENERATE_DERIVATIVES %]
-d[%$_%]l1d.txt : d[%$_%]l1.txt
-	@echo Form is generating loop diagram derivatives [%$_%] @ Helicity sum
-	@$(FORM) $(FORM_OPT) \
-		-w$(FORM_THREADS) \
-		-D OUTFILE=d[%$_%]l1 \
-		-D DIAG=[%$_%] \
-		-D RANK=[% rank %][%
-			@if internal DERIVATIVES_AT_ZERO %] \
-		-D DERIVATIVESATZERO=1[%
-			@end @if %] \
-                -D OUTSUFFIX=hh \
-		../codegen/derive.frm[%
-   @for repeat rank inclusive=true var=rk %]
-	@echo Form is optimizing loop diagram [%$_%] rank [%rk%] @ Helicity sum
-	@$(FORM) $(FORM_OPT) \
-		-D OUTFILE=d[%$_%]l1 \
-		-D DIAG=[%$_%] \
-		-D RANK=[% rk %] \
-		-D GENERATEDERIVATIVES=1 \
-		../codegen/finaloptimization.frm[%
-	@end @for%]
-d[%$_%]l1.f90: d[%$_%]l1.txt
-	@echo Python is processing loop diagram [%$_%] @ Helicity sum
-	@$(PYTHON) ../codegen/buildfortran.py \
-		-i $< \
-		--DIAGRAM=[%$_%] \
-		--GROUP=[%grp%]  \
-		--HELICITY=-1 [% 'all helicities' %] \
-		--QSIGN=[% sign %] \
-		--QSHIFT=[%shift%]
-abbrevd[%$_%].f90: d[%$_%]l1.f90
-d[%$_%]l1d.f90 : d[%$_%]l1d.txt
-	@echo Python is processing derivative [%$_%] @ Helicity sum
-	@$(PYTHON) ../codegen/buildfortran_d.py \
-		-i $< \
-		--DIAGRAM=[%$_%] \
-		--GROUP=[%grp%]  \
-		--HELICITY=-1 [% 'all helicities' %] \
-		--QSIGN=[%sign%] \
-		--QSHIFT=[%shift%] \
-		--RANK=[%rank%] \
-		--LOOPSIZE=[% loopsize diagram=$_ %][%
-		@end @if %]
+
 [% @if extension ninja %] 
 d[%$_%]l14.txt : d[%$_%]l1.txt
 	@echo Form is optimizing loop diagram [%$_%] for ninja @ Helicity sum
@@ -282,7 +227,7 @@ d[%$_%]l121.f90 : d[%$_%]l14.txt
 @if generate_nlo_virt %][%
    @for groups var=grp rank=grank %][%
 	   @for diagrams group=grp %]
-d[%$_%]l1.txt [% @if internal GENERATE_DERIVATIVES %] d[%$_%]l1d.txt [% @end @if %]d[%$_%]l1.abb: ../diagrams-1.hh
+d[%$_%]l1.txt d[%$_%]l1.abb: ../diagrams-1.hh
 	@echo Form is processing loop diagram [%$_%] @ Helicity sum
 	@$(FORM) $(FORM_OPT) \
 		-w$(FORM_THREADS)[%
@@ -297,16 +242,10 @@ d[%$_%]l1.txt [% @if internal GENERATE_DERIVATIVES %] d[%$_%]l1d.txt [% @end @if
 		-D GLOOPSIZE=[% loopsize group=grp %] \
 		-D GRANK=[% grank %] \
 		-D OUTFILE=d[%$_%]l1[%
-			@if internal GENERATE_DERIVATIVES %] \
-		-D GENERATEDERIVATIVES=1[%
-			@end @if %][%
-			@if internal DERIVATIVES_AT_ZERO %] \
-		-D DERIVATIVESATZERO=1[%
-			@end @if %][%
 			@if is_massive_bubble diagram=$_ %] \
 		-D "MASSIVEBUBBLE=[% massive_bubble_args diagram=$_ %]"[%
 			@end @if %] \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 d[%$_%]l1.f90: d[%$_%]l1.txt
 	@echo Haggies is processing loop diagram [%$_%] @ Helicity sum
 	@$(HAGGIES) $(HAGGIES_OPT) \
@@ -318,20 +257,6 @@ d[%$_%]l1.f90: d[%$_%]l1.txt
 			d[%$_%]l1.dat \
 			| sed 's/extrasymbols=//')) \
 		-o $@ $<[%
-		@if internal GENERATE_DERIVATIVES %]
-d[%$_%]l1d.f90: d[%$_%]l1d.txt
-	@echo Haggies is processing derivatives [%$_%] @ Helicity sum
-	@$(HAGGIES) $(HAGGIES_OPT) \
-		-D GROUP=[%grp%] -D DIAGRAM=[%$_%] -D -1 [% ' all helicities' %] \
-		-D QSIGN=[% sign %] -D "QSHIFT=[%shift%]" \
-		-D RANK=[%rank%] -D LOOPSIZE=[% loopsize diagram=$_ %] \
-		-c ../codegen/haggies-l1.in \
-		-t ../codegen/haggies-l1d.out \
-		$(addprefix -p,$(shell grep extrasymbols \
-			d[%$_%]l1.dat \
-			| sed 's/extrasymbols=//')) \
-		-o $@ -F $(shell $(FIND) $(FIND_OPT) . -name '$<')[%
-		@end @if %][%
 	   @select abbrev.level @case diagram %]
 abbrevd[%$_%].f90: d[%$_%]l1.abb
 	@echo Haggies is processing abbreviations for loop diagram [%$_
@@ -370,7 +295,7 @@ d[%$_%]l1c.txt: ../diagrams-ct.hh
 		-D CT=1 \
 		-D DIAG=[%$_%] \
 		-D OUTFILE=d[%$_%]l1c \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 d[%$_%]l1c.f90: d[%$_%]l1c.txt
 	@echo Haggies is processing counter term for diagram [%$_%] @ Helicity sum
 	@$(HAGGIES) $(HAGGIES_OPT) \

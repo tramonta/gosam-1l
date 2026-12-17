@@ -1,4 +1,4 @@
-[%' vim: syntax=golem
+[%' vim: syntax=gosam
 '%]module     [% process_name asprefix=\_ %]config
    implicit none
 
@@ -13,49 +13,34 @@
    ! Options to control the interoperation between different
    ! Reduction libraries:
    integer, parameter :: SAMURAI = 0
-   integer, parameter :: GOLEM95 = 1
    integer, parameter :: NINJA   = 2
-   integer, parameter :: PJFRY   = 3 ! experimental
-   ! Reduction methods
+   ! Reduction method (default: Ninja with OneLOop)
    integer :: reduction_interoperation = [%
    @select reduction_interoperation default="-1"
    @case -1 %][%
       @if extension ninja %]NINJA[%
       @else %][%
          @if extension samurai %]SAMURAI[%
-         @else %][%
-            @if extension golem95 %]GOLEM95[%
-             @else%][%@if extension pjfry  %]PJFRY[%
-              @else%]-1[%@end @if%][%
-            @end @if %][%
+         @else %]-1[%
          @end @if %][%
       @end @if %][%
    @else %][% reduction_interoperation %][%
    @end @select %]
-   ! Rescue reduction method. The rescue system is disabled
-   ! if it is equal to reduction_interoperation [%
-   @if extensions ninja %]
-   HIER[%
-   @end @if %]
+   ! Rescue reduction method (default: Samurai with OneLOop).
+   ! The rescue system is disabled if it is equal to
+   ! reduction_interoperation.
    integer :: reduction_interoperation_rescue = [%
    @select reduction_interoperation_rescue default="-1"
    @case -1 %][%
-      @if extension golem95 %]GOLEM95[%
+      @if extension samurai %]SAMURAI[%
       @else %][%
-           @select reduction_interoperation default="-1"
-           @case -1 %][%
-              @if extension ninja %]NINJA[%
-              @else %][%
-                 @if extension samurai %]SAMURAI[%
-                 @else %][%
-                    @if extension golem95 %]GOLEM95[%
-                     @else%][%@if extension pjfry  %]PJFRY[%
-                         @else %]-1[%@end @if%][%
-                    @end @if %][%
-                 @end @if %][%
-              @end @if %][%
-           @else %]-1[%
-           @end @select %][%
+         @select reduction_interoperation default="-1"
+         @case -1 %][%
+            @if extension ninja %]NINJA[%
+            @else %]-1[%
+            @end @if %][%
+         @else %][% reduction_interoperation %][%
+         @end @select %][%
       @end @if %][%
    @else %][% reduction_interoperation_rescue %][%
    @end @select %]
@@ -183,19 +168,7 @@
    ! deltaOS = 0.0_ki --> off
    ! Do not modify directly, use renormalisation=0,1,2 instead.
    real(ki) :: deltaOS = 1.0_ki
-   !---#] Renormalisation:[%
-@if internal GENERATE_DERIVATIVES %]
-
-   ! This generated code provides the derivatives of the numerator.
-   ! Therefore we have the choice between using Golem95's tens_rec
-   ! modules for determining the tensor coefficients from N(q) and
-   ! using the derivatives to directly accessing the terms of the
-   ! Taylor series.
-   !
-   ! This option affects the calculation only if reduction_interoperation
-   ! is chosen such that the tensorial reconstruction method is used.
-   logical :: tens_rec_by_derivatives = .true.[%
-@end @if %]
+   !---#] Renormalisation:
 
    ! Determines the way GoSam treats the overall factor of alpha_(s)/2/pi
    ! in the result of an NLO amplitude.

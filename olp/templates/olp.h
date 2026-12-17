@@ -1,5 +1,5 @@
-#ifndef __GOLEM_OLP_H__
-#define __GOLEM_OLP_H__
+#ifndef __GOSAM_OLP_H__
+#define __GOSAM_OLP_H__
 /** \file olp.h
  *  \brief Interface between Monte Carlo tools and one-loop programs.
  *

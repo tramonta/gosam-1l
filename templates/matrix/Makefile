@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem
+[% ' vim: syntax=gosam
 %]
 
 [% @if internal OLP_MODE %]

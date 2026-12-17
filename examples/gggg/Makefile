@@ -35,11 +35,11 @@ clean:
 	$(MAKE) -C test clean
 	$(MAKE) -C virtual clean
 	$(MAKE) -C fort clean
-	rm -f virtual/.golem.dir
+	rm -f virtual/.gosam.dir
 
 very-clean:
 	rm -f $(PROCESS).in $(PROCESS).log
 	$(MAKE) -C test clean
 	$(MAKE) -C fort clean
-	rm -f virtual/.golem.dir
+	rm -f virtual/.gosam.dir
 	rm -fr virtual

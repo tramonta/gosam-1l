@@ -3,8 +3,8 @@
 # Date: Wed 23 Sep 2015 13:54:43
 
 
-from object_library import all_decays, Decay
-import particles as P
+from .object_library import all_decays, Decay
+from . import particles as P
 
 
 Decay_b = Decay(name = 'Decay_b',

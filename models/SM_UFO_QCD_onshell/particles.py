@@ -3,11 +3,11 @@
 # Date: Wed 23 Sep 2015 13:54:42
 
 
-from __future__ import division
-from object_library import all_particles, Particle
-import parameters as Param
 
-import propagators as Prop
+from .object_library import all_particles, Particle
+from . import parameters as Param
+
+from . import propagators as Prop
 
 a = Particle(pdg_code = 22,
              name = 'a',

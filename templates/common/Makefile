@@ -13,10 +13,7 @@ OBJECTS=config.o kinematics.o dipoles.o model.o rambo.o util.o \
 		  color.o accu.o version.o[%
 @select r2
 @case implicit explicit off %] groups.o[%
-@end @select %] globalsl1.o scalar_cache.o[%
-@if extension pjfry %] \
-		  precision_pjfry.o pjfry95pg.o pjfry_comb.o[%
-@end @if %][% @if internal CUSTOM_SPIN2_PROP %] custompropagator.o[%
+@end @select %] globalsl1.o scalar_cache.o[% @if internal CUSTOM_SPIN2_PROP %] custompropagator.o[%
 @end @if %][%
 @if generate_ct_internal %] ew_ct.o [%
 @end @if %]

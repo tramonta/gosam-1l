@@ -2,29 +2,30 @@
 #   __   __   ___   __   __  __                              GoSam-1L          #
 #  / _) /  \ / __) (  ) (  \/  )      /| |          An Automated One-Loop      #
 # ( (/\( () )\__ \ /__\  )    (  ===   | |        Matrix Element Generator     #
-#  \__/ \__/ (___/(_)(_)(_/\/\_)       | |___           Version 2.x.x          #
+#  \__/ \__/ (___/(_)(_)(_/\/\_)       | |___           Version 2.5            #
 #                                                                              #
 #                                    (c) The GoSam Collaboration 2020-2025     #
 #                                                                              #
 #        AUTHORS:                                                              #
-#        * Mauro Chiesa                  <mauro.chiesa@physik.uni-wuerzburg.de>#
-#        * Nicolas Greiner               <greiner@mpp.mpg.de>                  #
-#        * Gudrun Heinrich               <gudrun@mpp.mpg.de>                   #
-#        * Stephan Jahn                  <sjahn@mpp.mpg.de>                    #
-#        * Gionata Luisoni               <luisonig@mpp.mpg.de>                 #
-#        * Pierpaolo Mastrolia           <Pierpaolo.Mastrolia@cern.ch>         #
-#        * Giovanni Ossola               <gossola@citytech.cuny.edu>           #
-#        * Tiziano Peraro                <peraro@mpp.mpg.de>                   #
-#        * Johannes Schlenk              <jschlenk@mpp.mpg.de>                 #
-#        * Johann Felix von Soden-Fraunhofen <jfsoden@mpp.mpg.de>              #
-#        * Francesco Tramontano          <Francesco.Tramontano@cern.ch>        #
+#        * Mauro Chiesa                 <mauro.chiesa@physik.uni-wuerzburg.de> #
+#        * Renato Maria Prisco          <renato.prisco@mpp.mpg.de>             #
+#        * Francesco Tramontano         <Francesco.Tramontano@cern.ch>         #
 #                                                                              #
 #        FORMER AUTHORS:                                                       #
-#        * Gavin Cullen                  <gavin.cullen@desy.de>                #
-#        * Hans van Deurzen              <hdeurzen@mpp.mpg.de>                 #
-#        * Edoardo Mirabella             <mirabell@mpp.mpg.de>                 #
-#        * Joscha Reichel                <joscha@mpp.mpg.de>                   #
-#        * Thomas Reiter                 <reiterth@mpp.mpg.de>                 #
+#        * Gavin Cullen                 <gavin.cullen@desy.de>                 #
+#        * Hans van Deurzen             <hdeurzen@mpp.mpg.de>                  #
+#        * Nicolas Greiner              <greiner@mpp.mpg.de>                   #
+#        * Gudrun Heinrich              <gudrun@mpp.mpg.de>                    #
+#        * Stephan Jahn                 <sjahn@mpp.mpg.de>                     #
+#        * Gionata Luisoni              <luisonig@mpp.mpg.de>                  #
+#        * Pierpaolo Mastrolia          <Pierpaolo.Mastrolia@cern.ch>          #
+#        * Edoardo Mirabella            <mirabell@mpp.mpg.de>                  #
+#        * Giovanni Ossola              <gossola@citytech.cuny.edu>            #
+#        * Tiziano Peraro               <peraro@mpp.mpg.de>                    #
+#        * Joscha Reichel               <joscha@mpp.mpg.de>                    #
+#        * Thomas Reiter                <reiterth@mpp.mpg.de>                  #
+#        * Johannes Schlenk             <jschlenk@mpp.mpg.de>                  #
+#        * Johann Felix von Soden-Fraunhofen <jfsoden@mpp.mpg.de>              #
 #                                                                              #
 #  This program is free software: you can redistribute it and/or modify        #
 #  it under the terms of the GNU General Public License either                 #
@@ -32,9 +33,9 @@
 #                                                                              #
 #  Scientific publications prepared using the present version of               #
 #  GoSam or any modified version of it or any code linking to GoSam            #
-#  or parts of it should make a clear reference to the publication:            #
+#  or parts of it should make a clear reference to the publications:           #
 #                                                                              #
-#      M. Chiesa et al.,                                                       #
+#      M. Chiesa, N. Greiner and F. Tramontano,                                #
 #      ``Automation of electroweak corrections for LHC processes'',            #
 #      J. Phys. G 43 (2016) 1, 013002                                          #
 #      [arXiv:1507.08579 [hep-ph]]                                             #
@@ -44,6 +45,11 @@
 #                        within the Standard Model and Beyond'',               #
 #      Eur. Phys. J. C 74 (2014) 8, 3001                                       #
 #      [arXiv:1404.7096 [hep-ph]]                                              #
+#                                                                              #
+#      G. Cullen et al.,                                                       #
+#      ``Automated One-Loop Calculations with GoSam'',                         #
+#      Eur. Phys. J. C 72 (2012) 1889                                          #
+#      [arXiv:1111.2034 [hep-ph]]                                              #
 ################################################################################
 
 
@@ -54,7 +60,8 @@ GoSam is a general one-loop evaluator for matrix elements.
 The program produces Fortran 90 code from a given process
 description by evaluating Feynman diagrams and translating
 the associated one-loop diagrams into code suitable for the
-evaluation with Golem95, Ninja or Samurai.
+evaluation with Ninja (default) and Samurai (rescue system), both
+with the scalar integrals of OneLOop.
 
 Download
 --------
@@ -66,14 +73,17 @@ $ git clone https://github.com/tramonta/gosam-1l.git
 Installation
 ------------
 
+GoSam needs Python 3 (tested with 3.11), FORM, QGRAF, a Fortran compiler
+(gfortran) and, for its first run, a C++ compiler and make.
+
 If the user has super-user privileges:
 
-sudo python setup.py install
+sudo python3 setup.py install
 
 If the user wants (or has to) maintain an alternative installation
 path <XXXX> for the python modules:
 
-python setup.py install --prefix=<XXXX>
+python3 setup.py install --prefix=<XXXX>
 
 The prefix option can also be set permanently in the user's pydistutils config file.
 
@@ -92,5 +102,44 @@ For csh compatible shells (tcsh, ...), the following line need to be added to ~/
 
 To enable this change, you need to run "source ~/.profile" or
 "source ~/.cshrc" and "rehash", or re-login.
+
+Libraries for the generated code
+--------------------------------
+
+The code generated by GoSam needs four libraries: Ninja and OneLOop
+(default reduction), Samurai (rescue system for unstable phase-space
+points, by default with the scalar integrals of OneLOop) and QCDLoop
+(alternative scalar integrals for Samurai, samurai_scalar=1 in the input
+card). The input card can choose another combination with
+reduction_interoperation, reduction_interoperation_rescue and
+samurai_scalar.
+
+Samurai 2.9.1 is not distributed on its own: GoSam ships its sources in
+the directory vendor/samurai (see vendor/samurai/README). The other three
+libraries are downloaded from the sites of their authors. All four are
+built and installed in vendor/ (installed as <XXXX>/share/gosam/vendor).
+
+The first time gosam.py generates a process it asks what to do:
+
+  [1] download the libraries and install them in
+      <XXXX>/share/gosam/vendor   (default, just press Enter)
+  [2] use libraries that are already installed
+
+With [2] GoSam asks for the installation prefix of the libraries, finds
+the libraries and their Fortran modules below it, and asks again for any
+library it cannot find. In both cases GoSam links a small test program
+against the libraries and writes the compiler and linker flags into its
+template Makefile.conf, so that every process generated afterwards uses
+them. To change the choice later run
+
+gosam.py --setup-dependencies
+
+Without a terminal (batch jobs) GoSam installs the libraries, unless
+the environment variable GOSAM_DEPENDENCIES is set to 'install' or to
+the installation prefix of existing libraries, e.g.
+
+GOSAM_DEPENDENCIES=/opt/hep gosam.py --setup-dependencies
+
+GoSam must be able to write into <XXXX>/share/gosam for this step.
 
 For more details, please refer to the manual (doc/refman.pdf).

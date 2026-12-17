@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#!/usr/bin/env python3
 # vim: ts=3:sw=3:expandtab
 
 import sys
@@ -41,7 +41,7 @@ def corr_dim_abbrev(abbrev):
   for element in match:
       if not (element+'(:)' in new_abbrev):
         element=element.replace('gct','g1ct')
-	new_abbrev.append(element.replace(element,element+'(:)'))  
+        new_abbrev.append(element.replace(element,element+'(:)'))  
   match.sort()
   match.reverse()
   new_abbrev.sort()
@@ -58,7 +58,7 @@ def corr_dim_abbrev(abbrev):
   new_abbrev=[]
   for element in match:
       if not (element+'(:)' in new_abbrev):
-	new_abbrev.append(element.replace(element,element+'(:)'))
+        new_abbrev.append(element.replace(element,element+'(:)'))
 
   for element in match:
     try:
@@ -85,10 +85,10 @@ def corr_dim_diag(diag,i):
 file_name= options.input.split('.')[0]
 heli=options.helicity
 
-print '----------------------------------'
-print 'Input file is:      %s' % file_name+'.txt'
-print 'Diagram written in: %s' % 'diagramsct.f90'
-print '----------------------------------'
+print('----------------------------------')
+print('Input file is:      %s' % file_name+'.txt')
+print('Diagram written in: %s' % 'diagramsct.f90')
+print('----------------------------------')
 
 txtfile = open(file_name+'.txt','r')
 tmp_handle , tmpname = tempfile.mkstemp(suffix=".f90",prefix="gosam_tmp")

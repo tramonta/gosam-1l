@@ -1,12 +1,10 @@
-noinst_LTLIBRARIES=libgolem_process[% process_name assuffix=\_ %]_helicity[%helicity%].la
-libgolem_process[% process_name assuffix=\_ %]_helicity[%helicity%]_la_SOURCES= \
+noinst_LTLIBRARIES=libgosam_process[% process_name assuffix=\_ %]_helicity[%helicity%].la
+libgosam_process[% process_name assuffix=\_ %]_helicity[%helicity%]_la_SOURCES= \
 	globals.f90 amplitudeh[%helicity%].f90[%
 @if helsum%][%
 @else%][%
 @select r2
 @case implicit explicit off %][%
-   @if extension golem95 %] golem95h[%helicity%].f90[%
-   @end @if %][%
    @if extension samurai %] samuraih[%helicity%].f90[%
    @end @if %][%
    @if extension ninja %] ninjah[%helicity%].f90[%
@@ -50,8 +48,6 @@ libgolem_process[% process_name assuffix=\_ %]_helicity[%helicity%]_la_SOURCES= 
    @case implicit explicit off %][%
       @for elements topolopy.keep.virt %] \
 	d[%$_%]h[%helicity%]l1.f90[%
-         @if internal GENERATE_DERIVATIVES %] d[%$_%]h[%helicity%]l1d.f90[%
-         @end @if %][%
          @if extension ninja %] d[%$_%]h[%helicity%]l131.f90  d[%$_%]h[%helicity%]l132.f90  d[%$_%]h[%helicity%]l121.f90[%
          @end @if %][%
       @end @for %][%
@@ -66,9 +62,6 @@ nodist_pkginclude_HEADERS=[%
 @else %][%
 @select r2
 @case implicit explicit off %][%
-   @if extension golem95 %] \
-        [% process_name asprefix=\_ %]golem95h[%helicity%].mod[%
-   @end @if %][%
    @if extension samurai %] \
 	[% process_name asprefix=\_ %]samuraih[%helicity%].mod[%
    @end @if %][%
@@ -122,8 +115,8 @@ nodist_pkginclude_HEADERS=[%
 CLEANFILES=$(nodist_pkginclude_HEADERS)
 ACLOCAL_AMFLAGS=-I m4
 
-AM_FCFLAGS=$(GOLEM_CONFIG_FCFLAGS) -I../common
-AM_LDFLAGS=$(GOLEM_CONFIG_LDFLAGS)
+AM_FCFLAGS=$(GOSAM_CONFIG_FCFLAGS) -I../common
+AM_LDFLAGS=$(GOSAM_CONFIG_LDFLAGS)
 
 GENERATED_SRC=[%
 @if generate_lo_diagrams %][%
@@ -161,8 +154,6 @@ GENERATED_SRC=[%
    @end @select %][%
    @for elements topolopy.keep.virt %] \
 	d[%$_%]h[%helicity%]l1.f90[%
-      @if internal GENERATE_DERIVATIVES %] d[%$_%]h[%helicity%]l1d.f90[%
-      @end @if %][%
       @if extension ninja %] d[%$_%]h[%helicity%]l131.f90  d[%$_%]h[%helicity%]l132.f90  d[%$_%]h[%helicity%]l121.f90[%
       @end @if %][%
    @end @for %][%

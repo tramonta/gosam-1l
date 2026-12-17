@@ -12,13 +12,9 @@ NLO: O(alpha^3), one-loop QED corrections, renormalized on shell with the
 Running
 -------
 GoSam must be installed in build/ of this repository (the Makefile uses
-../../build/bin/gosam.py; override with make GOSAM=...). make source and
-make compile call python 2.7:
+../../build/bin/gosam.py; override with make GOSAM=...):
 
-  conda activate python2.7
   make            # generate virtual/, compile, build and run the test
-
-or pass the interpreter, e.g. make PYTHON=/path/to/python2.7.
 
 The test
 --------

@@ -110,15 +110,15 @@ abb_chunks = []
 line_counter = 0
 routine_counter = 0
 for abb_line in outdict['Color'].split("\n"):
-	colorfile.write(abb_line + "\n")
-	line_counter += 1
-	if line_counter >= [$ abbrev.limit $]: # abbrev.limit = [$ abbrev.limit $]
-		routine_counter += 1
-		line_counter = 0
-		colorfile.write('      call init_color_%i()\n' % routine_counter)
-		colorfile.write('   end subroutine\n')
-		colorfile.write('   subroutine init_color_%i()\n' % routine_counter)
-		colorfile.write('      implicit none\n')[$
+        colorfile.write(abb_line + "\n")
+        line_counter += 1
+        if line_counter >= [$ abbrev.limit $]: # abbrev.limit = [$ abbrev.limit $]
+                routine_counter += 1
+                line_counter = 0
+                colorfile.write('      call init_color_%i()\n' % routine_counter)
+                colorfile.write('   end subroutine\n')
+                colorfile.write('   subroutine init_color_%i()\n' % routine_counter)
+                colorfile.write('      implicit none\n')[$
 @else $]
 colorfile.write('%s' % outdict['Color'])[$
 @end @if $]

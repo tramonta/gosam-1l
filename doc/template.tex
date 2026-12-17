@@ -4,7 +4,7 @@
 A symbolic name for this process. This name will be used
 as a prefix for the Fortran modules.
 
-Golem will insert an underscore after this prefix.
+GoSam will insert an underscore after this prefix.
 If the process name is left blank no prefix will be used
 and no extra underscore will be generated.
 \end{verbatim}
@@ -15,7 +15,7 @@ If no absolute path is given, the path is interpreted relative
 to the working directory from which gosam.py is run.
 
 Example:
-process_path=/scratch/golem_processes/process1
+process_path=/scratch/gosam_processes/process1
 \end{verbatim}
 \item[\texttt{in}] (\textit{comma separated list})
 \begin{verbatim}
@@ -52,10 +52,10 @@ formats:
 
 Format 1) searches for the model files <name>, <name>.hh
 and <name>.py in the models/ directory under the installation
-path of Golem.
+path of GoSam.
 
 Format 2) is similar to format 1) but <path> is used instead
-of the models/ directory of the Golem installation
+of the models/ directory of the GoSam installation
 
 Format 3) expects the files func<number>.mdl, lgrng<number>.mdl,
 prtcls<number>.mdl and vars<number>.mdl in the directory <path>.
@@ -100,6 +100,8 @@ constants additional 'vsum' statements, which can be passed
 via the qgraph.verbatim option, might be needed
 to select the correct set of diagrams.
 
+The user can also use QCD instead of gs and QED instead of gw.
+
 If the last number is omitted no virtual corrections are
 calculated.
 
@@ -110,6 +112,8 @@ See also: qgraf.options, qgraf.verbatim
 A list of symbols that should be treated as identically
 zero throughout the whole calculation. All of these
 symbols must be defined by the model file.
+If you do not use built-in models, you probably
+need to overwrite the default value.
 
 Examples:
 1) # Light masses are set to zero here:
@@ -123,6 +127,7 @@ Examples:
 
 See also: model, one
 \end{verbatim}
+Default: \verb|mU,mD,mS,mC,mB,me,mmu|
 \item[\texttt{one}] (\textit{comma separated list})
 \begin{verbatim}
 A list of symbols that should be treated as identically
@@ -211,7 +216,7 @@ the file qgraf.dat. This can be useful if the user
 wishes to put additional restricitons to the selected diagrams.
 This option is mainly inteded for the use of the operators
    rprop, iprop, chord, bridge, psum
-Note, that the use of 'vsum' might interfer with the
+Note, that the use of 'vsum' might interfere with the
 option qgraf.power.
 
 Example:
@@ -237,6 +242,18 @@ Same as qgraf.verbatim but only applied to NLO diagrams.
 
 See also: qgraf.verbatim, qgraf.verbatim.nlo
 \end{verbatim}
+\item[\texttt{qgraf.verbatim.higher}] (\textit{comma separated list})
+\begin{verbatim}
+Takes a colon separated list of qgraf.verbatim lines,
+the first element is applied to NNLO diagrams,
+the second element is applied to NNNLO diagrams
+and so forth.
+
+Example:
+qgraf.verbatim.higher= \
+   # no top quarks at NNLO at least one Higgs at NNNLO: \n\
+   true=iprop[T, 0, 0];:false=iprop[H, 0, 0];
+\end{verbatim}
 \item[\texttt{group}] (\textit{true/false})
 \begin{verbatim}
 Flag whether or not the tree-level diagrams should be grouped
@@ -253,11 +270,15 @@ Default: \verb|True|
 \begin{verbatim}
 Specifies the reduction libraries which should be supported.
 
-Possible values: ninja, samurai, golem95, pjfry (experimental)
+Possible values: ninja, samurai
+
+By default Ninja reduces the amplitude and Samurai is the rescue
+system for unstable phase-space points; both use the scalar
+integrals of OneLOop (for Samurai see samurai_scalar).
 
 See also reduction_interoperation, reduction_interoperation_rescue.
 \end{verbatim}
-Default: \verb|ninja,golem95|
+Default: \verb|ninja,samurai|
 \item[\texttt{polvec}] (\textit{text})
 \begin{verbatim}
 Evaluate the polarisation vector
@@ -321,21 +342,25 @@ select.nlo=1,2,5,8,50,51,52,53
 
 See also: select.lo, filter.lo, filter.nlo
 \end{verbatim}
-\item[\texttt{select.nnlo}] (\textit{comma separated list})
+\item[\texttt{select.higher}] (\textit{nested\_list})
 \begin{verbatim}
-A list of integer numbers, indicating two-loop diagrams to be selected.
+A semi-colon separated list of
+comma separated lists of integer numbers,
+indicating diagrams to be selected.
+The first list indicates two-loop diagrams to be selected,
+the second list indicates three-loop diagrams to be selected
+and so forth.
+
 If no list is given, all diagrams are selected.
 Otherwise, all diagrams   not in the list are discarded.
 
-The list may contain ranges:
+Example:
+   select.higher=1,2,3;1,2,4
 
-select.nnlo=1,2,5:10:3, 50:53
+which would select two-loop diagrams 1,2,3
+and three-loop diagrams 1,2,4
 
-which is equivalent to
-
-select.nnlo=1,2,5,8,50,51,52,53
-
-See also: select.lo, filter.lo, filter.nlo
+See also: select.lo, select.nlo, filter.lo, filter.nlo
 \end{verbatim}
 \item[\texttt{filter.lo}] (\textit{text})
 \begin{verbatim}
@@ -376,11 +401,14 @@ A python function which provides a filter for loop diagrams.
 
 See filter.lo for more explanation.
 \end{verbatim}
-\item[\texttt{filter.nnlo}] (\textit{text})
+\item[\texttt{filter.higher}] (\textit{comma separated list})
 \begin{verbatim}
-A python function which provides a filter for loop diagrams.
+A list of python functions which provide a filter for loop diagrams.
+The first function is applied to two-loop diagrams,
+the second function is applied to three-loop diagrams
+and so forth.
 
-See filter.lo for more explanation.
+See filter.lo, filter.nlo for more explanation.
 \end{verbatim}
 \item[\texttt{filter.module}] (\textit{text})
 \begin{verbatim}
@@ -415,6 +443,23 @@ class my_nlo_filter_class:
 
 See filter.lo, filter.nlo
 \end{verbatim}
+\item[\texttt{vacpol}] (\textit{true/false})
+\begin{verbatim}
+Include the vacuum polarisation of internal photons (default true).
+
+With vacpol=false the closed loops of charged matter are dropped
+(loop diagrams without a photon in the loop: lepton and scalar
+bubbles on photon lines, Furry-vanishing photon triangles), on top of
+filter.nlo, and the photon two-point counterterm is removed
+(vacpol = .false. in common/ew_ct.f90: dZ_AA = dZ_e = 0). Together
+they form a gauge-invariant, UV-finite set.
+
+Only for the model sqed_ct (internal_ct_model=sqed).
+
+Example:
+vacpol=false
+\end{verbatim}
+Default: \verb|True|
 \item[\texttt{renorm\_beta}] (\textit{true/false})
 \begin{verbatim}
 Sets the name of the same variable in config.f90
@@ -474,15 +519,25 @@ Activates finite renormalisation for axial couplings in the
 QCD only, works only with built-in model files.
 \end{verbatim}
 Default: \verb|True|
+\item[\texttt{renorm\_yukawa}] (\textit{true/false})
+\begin{verbatim}
+Sets the same variable in config.f90
+
+Enables renormalization of Yukawa coupling.
+NOTE: Works only in case overall renormalization is possible
+
+QCD only, works only with built-in model files.
+\end{verbatim}
+Default: \verb|True|
 \item[\texttt{reduction\_interoperation}] (\textit{text})
 \begin{verbatim}
 
    Default reduction library.
 
-   Possible values are: ninja, samurai, golem95, pjfry (experimental)
+   Possible values are: ninja, samurai
 
    Sets the same variable in config.f90. A value of '-1' lets GoSam decide
-   depending on reduction_libraries
+   depending on reduction_programs (Ninja if available)
 
    See common/config.f90 for details.
 \end{verbatim}
@@ -493,7 +548,8 @@ Default: \verb|-1|
    Rescue reduction program.
 
    Sets the same variable in config.f90. A value of '-1' lets GoSam
-   decide.
+   decide (Samurai if available). The rescue system is switched off
+   if it is the same program as reduction_interoperation.
 
    See common/config.f90 for details.
 \end{verbatim}
@@ -501,9 +557,10 @@ Default: \verb|-1|
 \item[\texttt{samurai\_scalar}] (\textit{integer number})
 \begin{verbatim}
 
-   Sets the same variable in config.f90.
+   Library of scalar integrals used by Samurai:
+   1 = QCDLoop, 2 = OneLOop (default).
 
-   See common/config.f90 for details.
+   Sets the same variable in config.f90.
 \end{verbatim}
 Default: \verb|2|
 \item[\texttt{nlo\_prefactors}] (\textit{integer number})
@@ -540,7 +597,7 @@ Sets the same variable in config.f90
 Activates Phase-Space Point rescue based on the estimated
 accuracy on the finite part. It needs PSP_check=True.
 The accuracy is estimated using information on the single
-pole accuracy and on the stability of the finite parte
+pole accuracy and on the stability of the finite part
 under rotation of the phase space point.
 
 !!Works only for QCD and with built-in model files!!
@@ -552,7 +609,7 @@ Sets the same variable in config.f90
 
 Sets the verbosity of the PSP_check.
 verbosity = False: no output
-verbosity = True : bad point are written in a file gs_badpts.log
+verbosity = True : bad point are written into gs_badpts.log
 !!Works only for QCD and with built-in model files!!
 \end{verbatim}
 Default: \verb|False|
@@ -560,10 +617,10 @@ Default: \verb|False|
 \begin{verbatim}
 Sets the same variable in config.f90
 
-Threshold to activate accept the point without further treatments.
-The number has to be an integer indicating the wished minimum number
-of digits accuracy on the pole. For poles more precise than this
-threshold the finite part is not checked.
+Threshold to activate accept the point without further
+treatments. The number has to be an integer indicating the
+wished minimum number of digits accuracy on the pole. For poles
+more precise than this threshold the finite part is not checked.
 !!Works only for QCD and with built-in model files!!
 \end{verbatim}
 Default: \verb|8|
@@ -571,11 +628,13 @@ Default: \verb|8|
 \begin{verbatim}
 Sets the same variable in config.f90
 
-Threshold to declare a PSP as bad point, based of the precision of the pole.
-Points with precision less than this threshold are directly reprocessed with
-the rescue system (if available), or declared as unstable. According to the
-verbosity level set, such points are written to a file and not used when
-the code is interfaced to an external Monte Carlo using the new BLHA standards.
+Threshold to declare a PSP as bad point, based of the precision
+of the pole.  Points with precision less than this threshold are
+directly reprocessed with the rescue system (if available), or
+declared as unstable. According to the verbosity level set, such
+points are written to a file and not used when the code is
+interfaced to an external Monte Carlo using the new BLHA
+standards.
 !!Works only for QCD and with built-in model files!!
 \end{verbatim}
 Default: \verb|3|
@@ -583,8 +642,8 @@ Default: \verb|3|
 \begin{verbatim}
 Sets the same variable in config.f90
 
-Threshold to declare a PSP as bad point, based on the precision of
-the finite part estimated with a rotation. According to the
+Threshold to declare a PSP as bad point, based on the precision
+of the finite part estimated with a rotation. According to the
 verbosity level set, such points are written to a file and not
 used when the code is interfaced to an external Monte Carlo
 using the new BLHA standards.
@@ -599,6 +658,87 @@ Threshold on the k-factor to perform a rotation check on the PSP.
 !!Works only for QCD and with built-in model files!!
 \end{verbatim}
 Default: \verb|1000|
+\item[\texttt{PSP\_chk\_li1}] (\textit{integer number})
+\begin{verbatim}
+Sets the same variable in config.f90. For loop-induced
+processes, it is used instead of PSP_chk_th1.
+
+It is precision of the pole part (which should be zero) in
+comparison to the finite part. If the pole part is at least
+PSP_chk_li1 orders smaller than the finite part, the point is
+accepted without any other check.
+
+If Samurai is used as default reduction program, this needs to
+be reduced to 8.
+
+The number has to be an integer.
+!!Works only for QCD and with built-in model files!!
+\end{verbatim}
+Default: \verb|16|
+\item[\texttt{PSP\_chk\_li2}] (\textit{integer number})
+\begin{verbatim}
+Sets the same variable in config.f90. For loop-induced
+processes, it is used instead of PSP_chk_th2.
+
+Threshold to declare a PSP as bad point, based of the precision
+of the pole in comparison to the finite part. Points with
+precision less than this threshold are directly reprocessed with
+the rescue system (if available), or declared as unstable.
+According to the verbosity level set, such points are written to
+a file and not used when the code is interfaced to an external
+Monte Carlo using the new BLHA standards.
+
+If Samurai is used as default reduction program, this needs to
+be reduced to 6.
+
+!!Works only for QCD and with built-in model files!!
+\end{verbatim}
+Default: \verb|7|
+\item[\texttt{PSP\_chk\_li3}] (\textit{integer number})
+\begin{verbatim}
+Sets the same variable in config.f90. For loop-induced
+processes, it is used instead of PSP_chk_th3.
+
+Threshold to declare a PSP as bad point, based on the precision
+of the finite part estimated with a rotation. Points with
+precision less than this threshold are reprocessed with the
+rescue system (if available) or declared as unstable.  According
+to the verbosity level set, such points are written to a file
+and not used when the code is interfaced to an external Monte
+Carlo using the new BLHA standards.
+!!Works only for QCD and with built-in model files!!
+\end{verbatim}
+Default: \verb|6|
+\item[\texttt{PSP\_chk\_li4}] (\textit{integer number})
+\begin{verbatim}
+Sets the same variable in config.f90. Similar to PSP_chk_li2,
+but for the rescue system (by default Samurai).
+
+Threshold to declare a PSP as bad point in the rescue system,
+based on the precision of the pole part in comparison to the
+finite part. According to the verbosity level set, such points
+are written to a file and not used when the code is interfaced
+to an external Monte Carlo using the new BLHA standards.
+
+!!Works only for QCD and with built-in model files!!
+\end{verbatim}
+Default: \verb|19|
+\item[\texttt{PSP\_chk\_method}] (\textit{text})
+\begin{verbatim}
+This option can be used to overwrite the automatic phase-space point
+test method enabled with PSP_check=True.
+Except in some BSM scenarios, the user does not need to change this.
+
+Possible options:
+Automatic    - chooses automatically a suitable phase-space point test
+               method (default).
+PoleRotation - check first the pole and then rotate if necessary.
+Rotation     - force a rotation check on every phase space point.
+LoopInduced  - check that the pole part is zero and rotate if necessary.
+               Needed e.g. for interferience between BSM Born and
+               SM loop-induced virtual.
+\end{verbatim}
+Default: \verb|Automatic|
 \item[\texttt{reference-vectors}] (\textit{comma separated list})
 \begin{verbatim}
 A list of reference vectors for massive and higher spin particles.
@@ -634,12 +774,12 @@ reference-vectors=1:2,2:3,3:4,4:1
 Maximum number of instructions per subroutine when calculating
 abbreviations, if this number is positive.
 \end{verbatim}
-Default: \verb|0|
+Default: \verb|500|
 \item[\texttt{templates}] (\textit{text})
 \begin{verbatim}
 Path pointing to the directory containing the template
-files for the process. If not set, golem uses the directory
-<golem_path>/templates.
+files for the process. If not set, gosam uses the directory
+<gosam_path>/templates.
 
 The directory must contain a file called 'template.xml'
 \end{verbatim}
@@ -693,15 +833,16 @@ Default: \verb|1000|
 \item[\texttt{haggies.bin}] (\textit{text})
 \begin{verbatim}
 Points to the Haggies executable.
-Haggies is used to transform the expressions of the diagrams
-into optimized Fortran90 programs. It can be obtained from
-   http://www.nikhef.nl/~thomasr/download.php
+Haggies is used to transform the expressions of the
+diagrams into optimized Fortran90 programs if the
+extension "noformopt" is active. It can also be used
+to optimize the color expressions.
 
 Examples:
    1) haggies.bin=/home/my_user_name/bin/haggies
    2) haggies.bin=/usr/bin/java -Xmx50m -jar ./haggies.jar
 \end{verbatim}
-Default: \verb|java -jar /Users/sj/Documents/repo/GoSam/Release/share/golem/haggies/haggies.jar|
+Default: \verb|java -jar <prefix>/share/gosam/haggies/haggies.jar|
 \item[\texttt{fc.bin}] (\textit{text})
 \begin{verbatim}
 Denotes the executable file of the Fortran90 compiler.
@@ -714,45 +855,39 @@ Denotes the executable file of Python
 Default: \verb|python|
 \item[\texttt{ninja.fcflags}] (\textit{text})
 \begin{verbatim}
-FCFLAGS required to compile with ninja.
+Additional FCFLAGS for ninja. Normally not needed: the flags of
+the dependencies set up at the first run of gosam.py are written
+into the Makefile.conf of every process.
 
 Example:
 ninja.fcflags=-I/usr/local/include/ninja
 \end{verbatim}
 \item[\texttt{ninja.ldflags}] (\textit{text})
 \begin{verbatim}
-LDFLAGS required to link ninja.
+Additional LDFLAGS for ninja. Normally not needed: the flags of
+the dependencies set up at the first run of gosam.py are written
+into the Makefile.conf of every process.
 
 Example:
 ninja.ldflags=-L/usr/local/lib/ -lninja
 \end{verbatim}
 \item[\texttt{samurai.fcflags}] (\textit{text})
 \begin{verbatim}
-FCFLAGS required to compile with samurai.
+Additional FCFLAGS for samurai. Normally not needed: the flags of
+the dependencies set up at the first run of gosam.py are written
+into the Makefile.conf of every process.
 
 Example:
 samurai.fcflags=-I/usr/local/include/samurai
 \end{verbatim}
 \item[\texttt{samurai.ldflags}] (\textit{text})
 \begin{verbatim}
-LDFLAGS required to link samurai.
+Additional LDFLAGS for samurai. Normally not needed: the flags of
+the dependencies set up at the first run of gosam.py are written
+into the Makefile.conf of every process.
 
 Example:
 samurai.ldflags=-L/usr/local/lib/ -lsamurai-gfortran-double
-\end{verbatim}
-\item[\texttt{golem95.fcflags}] (\textit{text})
-\begin{verbatim}
-FCFLAGS required to compile with golem95.
-
-Example:
-golem95.fcflags=-I/usr/local/include/golem95
-\end{verbatim}
-\item[\texttt{golem95.ldflags}] (\textit{text})
-\begin{verbatim}
-LDFLAGS required to link golem95.
-
-Example:
-golem95.ldflags=-L/usr/local/lib/ -lgolem-gfortran-double
 \end{verbatim}
 \item[\texttt{r2}] (\textit{text})
 \begin{verbatim}
@@ -810,4 +945,14 @@ out=2,-2
 
 crossings=dxd_uux: -1 1 > 2 -2, ud_ud: 2 1 > 2 1
 \end{verbatim}
+\item[\texttt{formopt.level}] (\textit{text})
+\begin{verbatim}
+There are three levels of Horner Scheme
+offered and the number here will specify
+which one we use. It can only be 1,2 or 3.
+
+Examples:
+formopt.level=3
+\end{verbatim}
+Default: \verb|2|
 \end{description}

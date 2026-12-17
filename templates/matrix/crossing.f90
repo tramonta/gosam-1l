@@ -3,7 +3,7 @@ module [% name asprefix=\_ %]matrix
    implicit none
    private
 
-   public :: initgolem, exitgolem, samplitude
+   public :: initgosam, exitgosam, samplitude
    public :: samplitudel0, samplitudel1, ir_subtraction
    public :: OLP_spin_correlated_lo2, OLP_color_correlated
    ! TODO:
@@ -48,31 +48,31 @@ contains
       end if
    end function prefactor
 
-   subroutine     initgolem(is_first)
+   subroutine     initgosam(is_first)
       use [% process_name asprefix=\_ 
-        %]matrix, only: orig_initgolem => initgolem
+        %]matrix, only: orig_initgosam => initgosam
       implicit none
       logical, optional, intent(in) :: is_first
 
       if (present(is_first)) then
-         call orig_initgolem(is_first)
+         call orig_initgosam(is_first)
       else
-         call orig_initgolem()
+         call orig_initgosam()
       endif
-   end subroutine initgolem
+   end subroutine initgosam
 
-   subroutine     exitgolem(is_last)
+   subroutine     exitgosam(is_last)
       use [% process_name asprefix=\_
-         %]matrix, only: orig_exitgolem => exitgolem
+         %]matrix, only: orig_exitgosam => exitgosam
       implicit none
       logical, optional, intent(in) :: is_last
 
       if (present(is_last)) then
-         call orig_exitgolem(is_last)
+         call orig_exitgosam(is_last)
       else
-         call orig_exitgolem()
+         call orig_exitgosam()
       endif
-   end subroutine exitgolem
+   end subroutine exitgosam
 
    subroutine     samplitude(vecs, scale2, amp, prec, ok, h)
       use [% process_name asprefix=\_ %]matrix, only: orig_sub => samplitude

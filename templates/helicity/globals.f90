@@ -1,4 +1,4 @@
-[% ' vim: ts=3:sw=3:expandtab:syntax=golem
+[% ' vim: ts=3:sw=3:expandtab:syntax=gosam
  %]module     [% process_name asprefix=\_ %]globalsh[% helicity %]
    use [% process_name asprefix=\_ %]config, only: ki[%
    @for repeat num_colors shift=1 %][%

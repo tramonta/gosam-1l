@@ -1,11 +1,11 @@
-[% ' vim: syntax=golem:ts=3:sw=3:expandtab
+[% ' vim: syntax=gosam:ts=3:sw=3:expandtab
  %]dnl vim: ts=3:sw=3:expandtab
 AC_INIT([GoSam_Process[% olp.process_name assuffix=\_ %]], [1.0],
 	[email@domain])
 AC_PREREQ([2.59])
 
-GENERIC_LIBRARY_NAME=golem_olp[% olp.process_name assuffix=\_ %]
-GENERIC_PACKAGE_NAME=golem_olp[% olp.process_name assuffix=\_ %]
+GENERIC_LIBRARY_NAME=gosam_olp[% olp.process_name assuffix=\_ %]
+GENERIC_PACKAGE_NAME=gosam_olp[% olp.process_name assuffix=\_ %]
 
 GENERIC_VERSION=1.0.0
 GENERIC_API_VERSION=1.0
@@ -16,7 +16,7 @@ PACKAGE=$GENERIC_PACKAGE_NAME
 @for options %extension%.ldflags ignorecase=true %][%
    @if is_first %]
 # Additional flags that are needed for linking
-GOLEM_CONFIG_LDFLAGS="[%
+GOSAM_CONFIG_LDFLAGS="[%
    @end @if %] \
 	[% $_ %][%
    @if is_last %]"[%
@@ -25,7 +25,7 @@ GOLEM_CONFIG_LDFLAGS="[%
 @for options %extension%.fcflags ignorecase=true %][%
    @if is_first %]
 # Additional flags that are needed for compiling
-GOLEM_CONFIG_FCFLAGS="[%
+GOSAM_CONFIG_FCFLAGS="[%
    @end @if %] \
 	[% $_ %][%
    @if is_last %]"[%
@@ -71,8 +71,8 @@ AC_SUBST(GENERIC_API_VERSION)
 AC_SUBST(GENERIC_LIBRARY_VERSION)
 AC_SUBST(GENERIC_LIBRARY_NAME)
 AC_SUBST(GENERIC_VERSION)
-AC_SUBST(GOLEM_CONFIG_FCFLAGS)
-AC_SUBST(GOLEM_CONFIG_LDFLAGS)
+AC_SUBST(GOSAM_CONFIG_FCFLAGS)
+AC_SUBST(GOSAM_CONFIG_LDFLAGS)
 
 AC_CONFIG_FILES([
    Makefile[%

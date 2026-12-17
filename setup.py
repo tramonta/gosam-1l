@@ -1,6 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # vim: ts=3:sw=3
 
+try:
+	# Python >= 3.12 ships no distutils; setuptools provides it.
+	import setuptools
+except ImportError:
+	pass
 from distutils.core import setup
 from distutils.sysconfig import get_config_vars
 from distutils.command.build_py import build_py as _build_py
@@ -18,13 +23,19 @@ import fileinput
 def get_git_revision():
 		# Replace this function such that it just returns the
 		# hard-coded git commit id when creating a release.
-		from subprocess import check_output
+		from subprocess import check_output, DEVNULL, CalledProcessError
 		desired_length = 7
-		revision = check_output(["git", "rev-parse", "--short=%d" % desired_length, "HEAD"]).replace('\n','')
+		try:
+			revision = check_output(["git", "rev-parse", "--short=%d" % desired_length, "HEAD"],
+					stderr=DEVNULL, cwd=os.path.dirname(os.path.abspath(__file__))).decode().strip()
+		except (OSError, CalledProcessError):
+			# not a git checkout (e.g. a tarball); the revision is used as
+			# a hexadecimal number in the generated Fortran code
+			return "0" * desired_length
 		assert len(revision) == desired_length
 		return revision
 
-VERSION = "2.0.4"
+VERSION = "2.5"
 GIT_REVISION = get_git_revision()
 TAR_VERSION = "%s-%s" % (VERSION,GIT_REVISION)
 
@@ -32,7 +43,7 @@ TAR_VERSION = "%s-%s" % (VERSION,GIT_REVISION)
 INFO = {
 		'name': 'gosam',
 		'version': TAR_VERSION,
-		'author': 'The GoSam (Golem and Samurai) Collaboration',
+		'author': 'Mauro Chiesa, Renato Maria Prisco, Francesco Tramontano',
 		'author_email': 'gosam@hepforge.org',
 		'maintainer': 'The GoSam Collaboration',
 		'maintainer_email': 'gosam@hepforge.org',
@@ -56,7 +67,7 @@ INFO = {
 			"Natural Language :: English",
 			"Operating System :: POSIX",
 			"Programming Language :: Fortran",
-			"Programming Language :: Python 2.6",
+			"Programming Language :: Python :: 3",
 			"Topic :: Scientific/Engineering :: Physics"
 		],
 		'provides': ["gosam (%s)" % VERSION]
@@ -73,7 +84,8 @@ DATA_DIRS = [
 			"olp/templates",
 			"models",
 			"src/form",
-			"haggies"
+			"haggies",
+			"vendor/samurai"
 ]
 
 DATA_EXCLUDE = [
@@ -108,9 +120,9 @@ class build_py(_build_py):
 		inst.initialize_options()
 		inst.finalize_options()
 
-		data_dir = os.path.join(inst.install_dir, "share", "golem")
+		data_dir = os.path.join(inst.install_dir, "share", "gosam")
 		fname = self.get_module_outfile(
-				self.build_lib, ["golem"], "installation")
+				self.build_lib, ["gosam"], "installation")
 
 		self.mkpath(os.path.dirname(fname))
 
@@ -120,7 +132,7 @@ class build_py(_build_py):
 
 		f.write("INFO = {")
 		first = True
-		for name, value in INFO.items():
+		for name, value in list(INFO.items()):
 			if first:
 				first = False
 				f.write("\n   ")
@@ -128,9 +140,9 @@ class build_py(_build_py):
 				f.write(",\n   ")
 			f.write("%r: %r" % (name, value))
 		f.write("\n}\n\n")
-		f.write("GOLEM_VERSION = [%s]\n" %
-				",".join(map(lambda s: s.strip(), VERSION.split("."))))
-		f.write("GOLEM_REVISION = '%s'\n" % GIT_REVISION)
+		f.write("GOSAM_VERSION = [%s]\n" %
+				",".join([s.strip() for s in VERSION.split(".")]))
+		f.write("GOSAM_REVISION = '%s'\n" % GIT_REVISION)
 		f.close()
 
 	def run(self):
@@ -167,6 +179,20 @@ class install_data(_install_data):
 
 
 class install(_install):
+	def finalize_options(self):
+		# The installation paths are written into the installed files
+		# (DATA_DIR, the path of the Python modules in the scripts),
+		# so they must be absolute even if --prefix etc. are relative.
+		for name in ["prefix", "exec_prefix", "home", "root",
+				"install_base", "install_platbase", "install_lib",
+				"install_purelib", "install_platlib", "install_scripts",
+				"install_data", "install_headers"]:
+			value = getattr(self, name, None)
+			if value:
+				setattr(self, name,
+						os.path.abspath(os.path.expanduser(value)))
+		_install.finalize_options(self)
+
 	def run(self):
 		_install.run(self)
 		global orig_install_lib
@@ -177,14 +203,15 @@ class install(_install):
 		replace_text="\n".join([
 			"## added by setup.py:",
 			"import sys",
-			"sys.path=sys.path[:1] + " + repr([py_path]) + " + sys.path[1:]",
+			"# the script directory holds gosam.py, which would hide the package gosam",
+			"sys.path=" + repr([py_path]) + " + sys.path[1:]",
 			"## end of 'added by setup.py'",""])
 		logs=[]
 		for line in fileinput.input(installed_scripts,inplace=1):
 			if line.startswith("### [line replaced by setup.py"):
 				logs.append("Patching " + fileinput.filename())
 				line=replace_text
-			print line, # redirected to fileinput
+			print(line, end='') # redirected to fileinput
 		for message in logs:
 			log.info(message)
 	def change_roots (self, *names):
@@ -195,27 +222,27 @@ class install(_install):
 if __name__ == "__main__":
 	my_data_files=[]
 	for dir in DATA_DIRS:
-		target_dir = os.path.join("share", "golem", dir)
+		target_dir = os.path.join("share", "gosam", dir)
 		files = getDataFiles(dir)
 		my_data_files.append( (target_dir, files) )
 
 
 	setup(
 		packages=[
-			'golem',
-			'golem.algorithms',
-			'golem.app',
-			'golem.model',
-			'golem.pyxo',
-			'golem.templates',
-			'golem.topolopy', 
-			'golem.util'],
+			'gosam',
+			'gosam.algorithms',
+			'gosam.app',
+			'gosam.model',
+			'gosam.pyxo',
+			'gosam.templates',
+			'gosam.topolopy', 
+			'gosam.util'],
 		package_dir={
-			'golem': 'src/python/golem'
+			'gosam': 'src/python/gosam'
 		},
 		scripts=[
-			'src/python/golem/gosam-config.py',
-			'src/python/golem/gosam.py'
+			'src/python/gosam/gosam-config.py',
+			'src/python/gosam/gosam.py'
 		],
 		cmdclass={'build_py': build_py,
 			'install_scripts':install_scripts,

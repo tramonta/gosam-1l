@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem
+[% ' vim: syntax=gosam
 %]* vim[%
    ' %]: syntax=form:expandtab:ts=3:sw=3
 CFunctions out, outlorentz, outcolor;

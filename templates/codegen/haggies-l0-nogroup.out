@@ -1,4 +1,4 @@
-%=$[% ' vim: syntax=golem
+%=$[% ' vim: syntax=gosam
 %]module     [$ process_name asprefix=\_
 	$][% output.file match=".*/(d\\d+h\\d+l0[fr5]*).f90" format ="%s"%]
    ! file:      [% output.file %]

@@ -1,6 +1,6 @@
 program test
 use ddtt_config, only: ki, debug_lo_diagrams, debug_nlo_diagrams
-use ddtt_matrix, only: initgolem, exitgolem
+use ddtt_matrix, only: initgosam, exitgosam
 use ddtt_kinematics, only: inspect_kinematics, init_event
 implicit none
 
@@ -31,7 +31,7 @@ if (debug_lo_diagrams .or. debug_nlo_diagrams) then
 end if
 
 call setup_parameters()
-call initgolem()
+call initgosam()
 
 call load_reference_kinematics(vecs, scale2)
 
@@ -83,7 +83,7 @@ if (debug_lo_diagrams .or. debug_nlo_diagrams) then
    close(unit=gosamlogf)
 end if
 
-call exitgolem()
+call exitgosam()
 
 contains
 

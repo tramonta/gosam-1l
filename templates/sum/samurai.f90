@@ -1,4 +1,4 @@
-[% ' vim: ts=3:sw=3:expandtab:syntax=golem
+[% ' vim: ts=3:sw=3:expandtab:syntax=gosam
  %]module     [% process_name asprefix=\_ %]samurai
    ! This file has been generated for samurai version [% samurai.version %]
    ! Please, not the interface changes:

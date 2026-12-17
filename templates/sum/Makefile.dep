@@ -29,10 +29,7 @@ d[%$_%]l1.[%O%]: abbrevg[%grp%].[%O%][%
 abbrevd[%$_%].[%O%]: globals.[%O%][%
 	         @select r2
    			@case implicit explicit off %]
-d[%$_%]l1.[%O%]: abbrevd[%$_%].[%O%][% 
-            	@if internal GENERATE_DERIVATIVES %]
-d[%$_%]l1d.[%O%]: abbrevd[%$_%].[%O%][%
-	           @end @if %][%
+d[%$_%]l1.[%O%]: abbrevd[%$_%].[%O%][%
 	      	@end @select %][%
          @end @for %][%
       @end @select %][%
@@ -45,16 +42,6 @@ samurai.[%O%]: [%
 	d[%$_%]l1.[%O%][%
 	         @end @for %][%
    	   @end @if extension samurai %][%
-
-      	@if extension golem95 %]
-golem95.[%O%]: [%
-         	@for elements topolopy.keep.virt %] \
-	d[%$_%]l1.[%O%][%
-					@if internal GENERATE_DERIVATIVES
-						%] d[%$_%]l1d.[%O%][%
-					@end @if %][%
-         	@end @for %][%
-	      @end @if extension golem95 %][%
 
       	@if extension ninja %]
 ninja.[%O%]: [%
@@ -79,8 +66,6 @@ amplitude.[%O%]: globals.[%O%][%
 	   @select r2
 		@case implicit explicit off %][%
 	      @if extension samurai %] samurai.[%O%][%
-   	   @end @if %][%
-	      @if extension golem95 %] golem95.[%O%][%
    	   @end @if %][%
 	      @if extension ninja %] ninja.[%O%][%
    	   @end @if %][%
@@ -120,10 +105,6 @@ amplitude.[%O%]: globals.[%O%][%
 [% process_name asprefix=\_ %]samurai.mod: samurai.[%O%][%
 			@end @if extension samurai %][%
 
-		@if extension golem95 %]
-[% process_name asprefix=\_ %]golem95.mod: golem95.[%O%][%
-			@end @if extension golem95 %][%
-
 		@if extension ninja %]
 [% process_name asprefix=\_ %]ninja.mod: ninja.[%O%] [%
 			@for elements topolopy.keep.virt %]
@@ -146,10 +127,7 @@ amplitude.[%O%]: globals.[%O%][%
 [% process_name asprefix=\_ %]abbrevd[%$_%].mod: abbrevd[%$_%].[%O%][%
 	         @select r2
    			@case implicit explicit off %]
-[% process_name asprefix=\_ %]d[%$_%]l1.mod: d[%$_%]l1.[%O%][% 
-            	@if internal GENERATE_DERIVATIVES %]
-[% process_name asprefix=\_ %]d[%$_%]l1d.mod: d[%$_%]l1d.[%O%][%
-	           @end @if %][%
+[% process_name asprefix=\_ %]d[%$_%]l1.mod: d[%$_%]l1.[%O%][%
 	      	@end @select %][%
          @end @for %][%
       @end @select %][%

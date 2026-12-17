@@ -32,11 +32,11 @@ $(PROCESS).in: $(PROCESS).rc $(wildcard ../setup.in)
 clean:
 	rm -f $(PROCESS).in $(PROCESS).log
 	$(MAKE) -C virtual clean
-	rm -f virtual/.golem.dir
+	rm -f virtual/.gosam.dir
 	$(MAKE) -C test clean
 
 very-clean:
 	rm -f $(PROCESS).in $(PROCESS).log
 	$(MAKE) -C test clean
-	rm -f virtual/.golem.dir
+	rm -f virtual/.gosam.dir
 	rm -fr virtual

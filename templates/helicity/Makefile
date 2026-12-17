@@ -1,4 +1,4 @@
-[%' vim: syntax=golem
+[%' vim: syntax=gosam
 	 This template defines the Makefiles that go under
     <process_dir>/helicity*/
 '%]# vim: ts=3:sw=3
@@ -28,8 +28,6 @@ OBJECTS= \
 @else %][%
 @select r2
 @case implicit explicit off %][%
-   @if extension golem95 %] golem95h[%helicity%].o[%
-   @end @if %][%
    @if extension samurai %] samuraih[%helicity%].o[%
    @end @if %][%
    @if extension ninja %] ninjah[%helicity%].o[%
@@ -76,9 +74,6 @@ OBJECTS= \
 	@case implicit explicit off %][%
       @for elements topolopy.keep.virt %] \
 	d[%$_%]h[%helicity%]l1.o[%
-		   @if internal GENERATE_DERIVATIVES %] \
-	d[%$_%]h[%helicity%]l1d.o[%
-			@end @if %][%
 		   @if extension ninja %] \
 	d[%$_%]h[%helicity%]l131.o \
 	d[%$_%]h[%helicity%]l132.o \
@@ -129,9 +124,6 @@ GENERATED_SRC=[%
 	@case implicit explicit off %][%
       @for elements topolopy.keep.virt %] \
 	d[%$_%]h[%helicity%]l1.f90[%
-		   @if internal GENERATE_DERIVATIVES %] \
-	d[%$_%]h[%helicity%]l1d.f90[%
-			@end @if %][%
 		   @if extension ninja %] \
 	d[%$_%]h[%helicity%]l131.f90 \
 	d[%$_%]h[%helicity%]l132.f90 \

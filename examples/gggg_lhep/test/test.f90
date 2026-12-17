@@ -1,13 +1,13 @@
 program test
 use gggg_config, only: ki, debug_lo_diagrams, debug_nlo_diagrams, &
          & convert_to_cdr
-use gggg_matrix, only: initgolem, exitgolem
+use gggg_matrix, only: initgosam, exitgosam
 use gggg_kinematics, only: inspect_kinematics, init_event
 implicit none
 
 ! unit of the log file
 integer, parameter :: logf = 27
-integer, parameter :: golemlogf = 19
+integer, parameter :: gosamlogf = 19
 
 integer, dimension(2) :: channels
 integer :: ic, ch
@@ -19,7 +19,7 @@ logical :: success
 real(ki), dimension(4, 4) :: vecs
 real(ki) :: scale2
 
-double precision, dimension(0:3) :: golem_amp, ref_amp, diff
+double precision, dimension(0:3) :: gosam_amp, ref_amp, diff
 
 channels(1) = logf
 channels(2) = 6
@@ -28,21 +28,21 @@ open(file="test.log", unit=logf)
 success = .true.
 
 if (debug_lo_diagrams .or. debug_nlo_diagrams) then
-   open(file="gosam.log", unit=golemlogf)
+   open(file="gosam.log", unit=gosamlogf)
 end if
 
 call setup_parameters()
-call initgolem()
+call initgosam()
 
 call load_reference_kinematics(vecs, scale2)
 
 call init_event(vecs)
 call inspect_kinematics(logf)
 
-call compute_golem_result(vecs, scale2, golem_amp)
+call compute_gosam_result(vecs, scale2, gosam_amp)
 call compute_reference_result(vecs, scale2, ref_amp)
 
-diff = abs(rel_diff(golem_amp, ref_amp))
+diff = abs(rel_diff(gosam_amp, ref_amp))
 
 if (diff(0) .gt. eps) then
    write(unit=logf,fmt="(A3,1x,A40)") "==>", &
@@ -81,10 +81,10 @@ end if
 close(unit=logf)
 
 if (debug_lo_diagrams .or. debug_nlo_diagrams) then
-   close(unit=golemlogf)
+   close(unit=gosamlogf)
 end if
 
-call exitgolem()
+call exitgosam()
 
 contains
 
@@ -135,7 +135,7 @@ subroutine     setup_parameters()
    convert_to_cdr = .true.
 end subroutine setup_parameters
 
-subroutine     compute_golem_result(vecs, scale2, amp)
+subroutine     compute_gosam_result(vecs, scale2, amp)
    use gggg_matrix, only: samplitude, ir_subtraction
    implicit none
    ! The amplitude should be a homogeneous function
@@ -168,7 +168,7 @@ subroutine     compute_golem_result(vecs, scale2, amp)
       write(ch,*) "GOSAM     AMP(2)/AMP(0):", amp(2)/amp(0)
       write(ch,*) "GOSAM     AMP(3)/AMP(0):", amp(3)/amp(0)
    end do
-end subroutine compute_golem_result
+end subroutine compute_gosam_result
 
 subroutine     compute_reference_result(vecs, scale2, amp)
    use gggg_config, only: include_color_avg_factor, &

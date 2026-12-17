@@ -1,4 +1,4 @@
-[% ' vim: ts=3:sw=3:syntax=golem
+[% ' vim: ts=3:sw=3:syntax=gosam
 	' %]
 OBJEXT ?=o
 OBJEXTG=[%@if extension autotools %]lo[% @else %]$(OBJEXT)[%@end @if%]
@@ -18,7 +18,7 @@ OBJEXTG=[%@if extension autotools %]lo[% @else %]$(OBJEXT)[%@end @if%]
 @if extension autotools%]
 test.$(OBJEXT): matrix.$(OBJEXT)
 matrix.$(OBJEXT): matrix.$(OBJEXTG)
-../matrix/libgolem_process_[% process_name asprefix=\_ %]matrix.la: libgolem_process_[% process_name asprefix=\_ %]matrix.la[%
+../matrix/libgosam_process_[% process_name asprefix=\_ %]matrix.la: libgosam_process_[% process_name asprefix=\_ %]matrix.la[%
 @else %]
 test.$(OBJEXT): matrix.$(OBJEXT)[%
 @end @if%]

@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem:ts=3:sw=3
+[% ' vim: syntax=gosam:ts=3:sw=3
  %]# vim: ts=3:sw=3
 SUBDIRS=[%
 @for subprocesses %] \
@@ -20,7 +20,7 @@ pkginclude_HEADERS=olp.h
 
 lib@GENERIC_LIBRARY_NAME@_la_LIBADD=[%
 @for subprocesses %] \
-		$(builddir)/[% path %]/libgolem_process_[% $_ %].la[%
+		$(builddir)/[% path %]/libgosam_process_[% $_ %].la[%
 @end @for subprocesses %]
 
 lib@GENERIC_LIBRARY_NAME@_la_LDFLAGS=-avoid-version -export-dynamic

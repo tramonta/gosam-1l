@@ -1,4 +1,4 @@
-[%' vim: syntax=golem
+[%' vim: syntax=gosam
 '%]module     [% process_name asprefix=\_ %]_ew_ct
 !
 ! On-shell counterterms of scalar QED: photon, charged leptons (e, mu, tau)

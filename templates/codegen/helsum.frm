@@ -52,29 +52,7 @@ AutoDeclare Vectors spva;
 AutoDeclare Indices idx, iv;
 CF dotproduct(symmetric);
 CF Wrapper;
-[% 
-@if internal GENERATE_DERIVATIVES %]
-Vectors Q[%
-@for particles %],k[% index %][%
-   @if is_massive %],l[% index %][%
-   @end @if %][%
-@end @for %][%
-@if internal NUMPOLVEC %][%
-   @for particles lightlike vector %],e[%index%][%
-   @end @for %][%
-@end @if %];
-Indices iDUMMY1, ..., iDUMMY5;
-Vectors vDUMMY1, ..., vDUMMY4;
-CFunctions fDUMMY1, ..., fDUMMY3;
-CTensors d(symmetric);
-CTensor ptens;
-CTensor SUBSCRIPT;
-AutoDeclare Vectors spva;
-AutoDeclare Indices idx, iv;
-CF dotproduct(symmetric);
-CF Wrapper;
 
-[%@end @if%]
 
 #define HELS "[% @for helicities generated %][%helicity%],[%
 @end @for%]"
@@ -110,28 +88,7 @@ hide R2dh`i'd`DIAG';[%
 #EndIf
 #EndDo
 .sort
-[%@if internal GENERATE_DERIVATIVES %]
-#do i={`HELS'}
-* `i' must not be the empty string
-#if x`i' != x
-#Include ../helicity`i'/d`DIAG'h`i'l1d.prc
-.sort
-#Do c={`COLORS'}
-* `c' must not be the empty string
-#If `c' != ""
-Id c`c' = c`c'h`i';
-#EndIf
-#EndDo
-.sort
-#do irank=0,`RANK'
-Local d`irank'h`i'd`DIAG' = d`irank'diagram;
-.sort
-hide d`irank'h`i'd`DIAG';
-.sort
-#EndDo
-#EndIf
-#EndDo[%
-@end @if %]
+
 
 .sort
 

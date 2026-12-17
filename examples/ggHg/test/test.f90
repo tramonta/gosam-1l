@@ -1,6 +1,6 @@
 program test
 use ggHg_config, only: ki, debug_lo_diagrams, debug_nlo_diagrams
-use ggHg_matrix, only: initgolem, exitgolem
+use ggHg_matrix, only: initgosam, exitgosam
 use ggHg_kinematics, only: inspect_kinematics, init_event, dotproduct
 implicit none
 !
@@ -34,7 +34,7 @@ if (debug_lo_diagrams .or. debug_nlo_diagrams) then
 end if
 
 call setup_parameters()
-call initgolem()
+call initgosam()
 
 call load_reference_kinematics(vecs, scale2)
 
@@ -86,7 +86,7 @@ if (debug_lo_diagrams .or. debug_nlo_diagrams) then
    close(unit=gosamlogf)
 end if
 
-call exitgolem()
+call exitgosam()
 
 contains
 

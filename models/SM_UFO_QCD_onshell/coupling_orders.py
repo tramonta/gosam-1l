@@ -3,7 +3,7 @@
 # Date: Wed 23 Sep 2015 13:54:43
 
 
-from object_library import all_orders, CouplingOrder
+from .object_library import all_orders, CouplingOrder
 
 
 QCD = CouplingOrder(name = 'QCD',

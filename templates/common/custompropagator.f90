@@ -1,4 +1,4 @@
-[%' vim: sw=3:syntax=golem
+[%' vim: sw=3:syntax=gosam
 '%]module     [% process_name asprefix=\_ %]custompropagator
    use [% process_name asprefix=\_%]config, only: ki
    use [% process_name asprefix=\_ %]model

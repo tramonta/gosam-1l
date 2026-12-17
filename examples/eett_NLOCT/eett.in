@@ -13,7 +13,7 @@ out=6, -6
 zero=MU,MD,MC,MS,MB
 
 model=FeynRules, ../../models/SM_UFO_QCD_onshell/
-reduction_programs=ninja,golem95,samurai
+reduction_programs=ninja,samurai
 
 filter.lo=lambda d: d.iprop(part23)==0
 filter.nlo= lambda d: d.iprop(part23)==0

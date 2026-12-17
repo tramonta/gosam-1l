@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem:ts=3:sw=3:expandtab
+[% ' vim: syntax=gosam:ts=3:sw=3:expandtab
 %]\documentclass[a4paper]{article}
 \usepackage{axodraw}
 \usepackage{longtable}
@@ -28,7 +28,7 @@
 
 \allowdisplaybreaks[1]
 
-\title{\texttt{[% golem.full-name %]}: $[%
+\title{\texttt{[% gosam.full-name %]}: $[%
    @for particles initial %]{[%latex%]}[%
    @end @for %]\rightarrow[%
    @for particles final %]{[%latex%]}[%
@@ -632,7 +632,7 @@ please cite the appropriate papers in the bibliography of this document.
 Scientific publications prepared using the present version of
 \textsc{GoSam} or any modified version of it or any code linking to
 \textsc{GoSam} or parts of it should make a clear
-reference to the publications~\cite{Cullen:2014yla,Cullen:2011ac}.
+reference to the publications~\cite{Chiesa:2015mya,Cullen:2014yla,Cullen:2011ac}.
 
 For graph generation we use QGraf~\cite{Nogueira:1991ex}.
 The Feynman diagrams are further processed with the symbolic manipulation
@@ -650,12 +650,6 @@ the code uses the implementation of the OPP
 method~\cite{Ossola:2006us,Ossola:2007bb}
 and extensions thereof from the package
 SAMURAI~\cite{Mastrolia:2010nb}.[%
-@end @if %][% @if extension golem95 %]For
-the reduction of the tensor integrals, the code uses the 
-package GOLEM95~\cite{Guillet:2013msa,Binoth:2008uq,Cullen:2011kv}.
-The tensor coefficients are
-obtained using tensorial reconstruction at the integrand
-level~\cite{Heinrich:2010ax}.[%
 @end @if %]
 
 Please, make sure, you also give credit to the authors of the scalar
@@ -667,12 +661,16 @@ the evaluation of the scalar integrals:
 \item OneLOop~\cite{vanHameren:2010cp},
 \item QCDLoop~\cite{Ellis:2007qk}, which uses FF~\cite{vanOldenborgh:1990yc},
 \item LoopTools~\cite{Hahn:1998yk}, which uses FF~\cite{vanOldenborgh:1990yc}.
-\item GOLEM95~\cite{Binoth:2008uq,Guillet:2013msa} which uses OneLOop~\cite{vanHameren:2010cp}
-   and may be configured such that it uses
-   LoopTools~\cite{Hahn:1998yk,vanOldenborgh:1990yc}.
 \end{itemize}
 
 \begin{thebibliography}{ABC}
+%\cite{Chiesa:2015mya}
+\bibitem{Chiesa:2015mya}
+  M.~Chiesa, N.~Greiner and F.~Tramontano,
+  ``Automation of electroweak corrections for LHC processes,''
+  J.\ Phys.\ G {\bf 43} (2016) 1, 013002
+  [\href{http://arxiv.org/abs/1507.08579}{arXiv:1507.08579 [hep-ph]}].
+  %%CITATION = ARXIV:1507.08579;%%
 %\cite{Cullen:2014yla}
 \bibitem{Cullen:2014yla}
   G.~Cullen, H.~van Deurzen, N.~Greiner, G.~Heinrich, G.~Luisoni, P.~Mastrolia, E.~Mirabella and G.~Ossola {\it et al.},
@@ -760,27 +758,6 @@ the evaluation of the scalar integrals:
   [\href{http://arxiv.org/abs/1006.0710}{arXiv:1006.0710 [hep-ph]}].
   %%CITATION = ARXIV:1006.0710;%%[%
 @end @if %]
-%\cite{Guillet:2013msa}
-\bibitem{Guillet:2013msa}
-  J.~P.~Guillet, G.~Heinrich and J.~F.~von Soden-Fraunhofen,
-  ``Tools for NLO automation: extension of the golem95C integral library,''
-  Comput.\ Phys.\ Commun.\  {\bf 185} (2014) 1828
-  [\href{http://arxiv.org/abs/1312.3887}{arXiv:1312.3887 [hep-ph]}].
-  %%CITATION = ARXIV:1312.3887;%%
-%\cite{Binoth:2008uq}
-\bibitem{Binoth:2008uq}
-  T.~Binoth, J.~P.~Guillet, G.~Heinrich, E.~Pilon and T.~Reiter,
-  ``Golem95: a numerical program to calculate one-loop tensor integrals with up
-  to six external legs,''
-  Comput.\ Phys.\ Commun.\  {\bf 180} (2009) 2317
-  [\href{http://arxiv.org/abs/0810.0992}{arXiv:0810.0992 [hep-ph]}].
-  %%CITATION = CPHCB,180,2317;%%
-%\cite{Cullen:2011kv}
-\bibitem{Cullen:2011kv}
-  G.~Cullen, J.~P.~.Guillet, G.~Heinrich, T.~Kleinschmidt, E.~Pilon, T.~Reiter, M.~Rodgers,
-  ``Golem95C: A library for one-loop integrals with complex masses,''
-  Comput.\ Phys.\ Commun.\  {\bf 182 } (2011)  2276-2284.
-  [\href{http://arxiv.org/abs/1101.5595}{arXiv:1101.5595 [hep-ph]}].
 %\cite{vanHameren:2010cp}
 \bibitem{vanHameren:2010cp}
   A.~van Hameren,

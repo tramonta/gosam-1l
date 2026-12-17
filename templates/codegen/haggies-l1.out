@@ -1,5 +1,5 @@
 %=$[$ 
- ' vim: ts=3:sw=3:syntax=golem
+ ' vim: ts=3:sw=3:syntax=gosam
 $]module     [$ process_name asprefix=\_ 
             $][% output.file match=".*/(d\\d+h\\d+l1).f90" format ="%s"%]
    ! file:      [% output.file %]
@@ -22,9 +22,6 @@ $]module     [$ process_name asprefix=\_
 
 @if extension samurai $]
    public :: numerator_samurai[$
-@end @if $][$
-@if extension golem95 $]
-   public :: numerator_golem95[$
 @end @if $]
 contains[% 
 @for brackets bracket="brack_%d" %][%
@@ -195,72 +192,6 @@ contains[%
         output.file match=".*/(d\\d+)h\\d+l1.f90" format ="%s"%]), ki_sam)
    end function numerator_samurai
    !------#] function numerator_samurai:[$
-@end @if $][$
-@if extension golem95 $]
-   !------#[ function numerator_golem95:
-   function numerator_golem95(Q_ext, mu2_ext) result(numerator)
-      use precision_golem, only: ki_gol => ki
-      use [$ process_name asprefix=\_ $]globalsl1, only: epspow
-      use [$ process_name asprefix=\_ $]kinematics
-      use [$ process_name asprefix=\_ $]abbrev[%
-      @with args %][$
-         @select abbrev.level
-         @case diagram $]d[%DIAGRAM%]h[%HELICITY%][$
-         @case group $]g[%GROUP%]h[%HELICITY%][$
-         @case helicity $]h[%HELICITY%][$
-         @end @select $][%
-      @end @with %]
-      implicit none
-
-      real(ki_gol), dimension(0:3), intent(in) :: Q_ext
-      real(ki_gol), intent(in) :: mu2_ext
-      complex(ki_gol) :: numerator
-      complex(ki) :: [%
-        output.file match=".*/(d\\d+)h\\d+l1.f90" format ="%s"%][%
-   @for symbols registers="t%d" %]
-      [%    type.repr %] :: [% $_ %][%
-   @end @for %]
-
-      ! The Q that goes into the diagram
-      complex(ki), dimension(4) :: Q[$
-   @select r2
-   @case implicit explicit $]
-      complex(ki) :: mu2[$
-   @end @select $][%
-   @with args %][$
-      @if extension qshift $]
-
-      Q(:) = cmplx(real(Q_ext(:), ki_gol), 0.0_ki_gol, ki)[$
-      @else $][%
-         @select QSHIFT
-         @case 0 %]
-      Q(:) = cmplx(real([% QSIGN %]Q_ext(:), ki_gol), 0.0_ki_gol, ki)[%
-         @else %]
-      real(ki), dimension(4) :: qshift
-
-      qshift = [% QSHIFT %]
-      Q(:) = cmplx(real([% QSIGN
-               %]Q_ext(:) - qshift(:), ki_gol), 0.0_ki_gol, ki)[%
-         @end @select %][$
-      @end @if $][%
-   @end @with %][$
-   @select r2
-   @case implicit $]
-      mu2  = cmplx(real(mu2_ext, ki), 0.0_ki, ki)[$
-   @end @select $]
-      [% output.file match=".*/(d\\d+)h\\d+l1.f90" format ="%s"%] = 0.0_ki[%
-   @for instructions registers="t%d" %]
-      [% $_ %] = [% expression bracket="brack_%d[$
-      @select r2
-      @case only off $](Q)[$
-      @end @select $]" %][%
-   @end @for instructions %]
-
-      numerator = cmplx(real([%
-        output.file match=".*/(d\\d+)h\\d+l1.f90" format ="%s"%], ki), aimag([%
-        output.file match=".*/(d\\d+)h\\d+l1.f90" format ="%s"%]), ki_gol)
-   end function numerator_golem95
-   !------#] function numerator_golem95:[$
 @end @if $]
 !---#] numerator interfaces:
 end module [$ process_name asprefix=\_

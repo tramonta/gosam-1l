@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem
+[% ' vim: syntax=gosam
 %]module     [% process_name asprefix=\_ %]matrix[%
 @if extension samurai %]
    use msamurai, only: initsamurai, exitsamurai[%
@@ -61,7 +61,7 @@
 
    integer :: banner_ch = 6
 
-   public :: initgolem, exitgolem, samplitude
+   public :: initgosam, exitgosam, samplitude
    public :: samplitudel0, samplitudel1
    public :: ir_subtraction, color_correlated_lo2, spin_correlated_lo2
    public :: OLP_color_correlated, OLP_spin_correlated_lo2
@@ -88,8 +88,8 @@ contains
    end subroutine banner
    !---#] subroutine banner:
 
-   !---#[ subroutine initgolem :
-   subroutine     initgolem(is_first,stage,rndseed)[%
+   !---#[ subroutine initgosam :
+   subroutine     initgosam(is_first,stage,rndseed)[%
 @if generate_ct_internal %]
       use [% process_name asprefix=\_ %]ew_ct[%
 @end @if %]      
@@ -170,16 +170,10 @@ contains
       call ew_ren()[%
 @end @if %]      
 
-   end subroutine initgolem
-   !---#] subroutine initgolem :
-   !---#[ subroutine exitgolem :
-   subroutine     exitgolem(is_last)[%
-@select r2
-@case implicit explicit off %][%
-   @if extension golem95 %]
-      use [% process_name asprefix=\_ %]groups, only: tear_down_golem95[%
-   @end @if %][%
-@end @select %]
+   end subroutine initgosam
+   !---#] subroutine initgosam :
+   !---#[ subroutine exitgosam :
+   subroutine     exitgosam(is_last)
       implicit none
       logical, optional, intent(in) :: is_last
       
@@ -196,9 +190,6 @@ contains
       if (exit_third_party) then[%
    @if extension samurai %]
          call exitsamurai()[%
-   @end @if %][%
-   @if extension golem95 %]
-         call tear_down_golem95()[%
    @end @if %]
          if(PSP_check.and.PSP_rescue.and.PSP_verbosity) then
             write(42,'(A6)')  "</run>"
@@ -206,8 +197,8 @@ contains
          endif
       end if[%
 @end @select %]
-   end subroutine exitgolem
-   !---#] subroutine exitgolem :
+   end subroutine exitgosam
+   !---#] subroutine exitgosam :
 
    !---#[ subroutine samplitude :
    subroutine     samplitude(vecs, scale2, amp, prec, ok, h)

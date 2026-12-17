@@ -1,4 +1,4 @@
-# vim: syntax=golem
+# vim: syntax=gosam
 SUBDIRS=[% @for subprocesses %] \
 	[% path %][% @end @for %]
 
@@ -95,9 +95,9 @@ filelist-source: source
 		$(SED) $(SED_OPT) -E -e "s/^(.\/)?/$${dir}\//" $${dir}/$@ >> $@; \
 	done
 
-dist: golem_olp.tar.gz
+dist: gosam_olp.tar.gz
 
-golem_olp.tar.gz: source filelist-source
+gosam_olp.tar.gz: source filelist-source
 	$(TAR) $(TAR_OPT) c -z -f $@ -T filelist-source[%
 
 @if internal OLP_DAEMON %]

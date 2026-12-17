@@ -28,4 +28,4 @@ run: $(EXE)
 FORCE:
 
 clean:
-	rm -rf check_ref check_ref_novp check_ref*_*.f90 *.dSYM *.o golem.log
+	rm -rf check_ref check_ref_novp check_ref*_*.f90 *.dSYM *.o gosam.log

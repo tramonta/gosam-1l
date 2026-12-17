@@ -1,20 +1,12 @@
-noinst_LTLIBRARIES=libgolem_process[% process_name assuffix=\_ %]_common.la
-libgolem_process[% process_name assuffix=\_ %]_common_la_SOURCES=[%
-@if extension pjfry %] \
-	precision_pjfry.f90 pjfry95pg.f90 pjfry_comb.f90[%
-@end @if %] \
+noinst_LTLIBRARIES=libgosam_process[% process_name assuffix=\_ %]_common.la
+libgosam_process[% process_name assuffix=\_ %]_common_la_SOURCES= \
 	config.f90 accu.f90 model.f90 color.f90 rambo.f90 globalsl1.f90 \
 	util.f90 scalar_cache.f90 kinematics.f90 dipoles.f90 version.f90[%
 @select r2
 @case implicit explicit off %] groups.f90[%
 @end @select %][% @if internal CUSTOM_SPIN2_PROP %] custompropagator.f90[%
 @end @if %]
-nodist_pkginclude_HEADERS=[%
-@if extension pjfry %] \
-	[% process_name asprefix=\_ %]precision_pjfry.mod [%
-           process_name asprefix=\_ %]pjfry95pg.mod [%
-	   process_name asprefix=\_ %]pjfry_comb.mod[%
-@end @if %] \
+nodist_pkginclude_HEADERS= \
 	[% process_name asprefix=\_ %]config.mod [%
            process_name asprefix=\_ %]accu.mod [%
 	   process_name asprefix=\_ %]model.mod [%
@@ -36,8 +28,8 @@ nodist_pkginclude_HEADERS=[%
 CLEANFILES=$(nodist_pkginclude_HEADERS)
 ACLOCAL_AMFLAGS=-I m4
 
-AM_FCFLAGS=$(GOLEM_CONFIG_FCFLAGS)
-AM_LDFLAGS=$(GOLEM_CONFIG_LDFLAGS)
+AM_FCFLAGS=$(GOSAM_CONFIG_FCFLAGS)
+AM_LDFLAGS=$(GOSAM_CONFIG_LDFLAGS)
 
 GENERATED_SRC=model.f90 color.f90 version.f90
 

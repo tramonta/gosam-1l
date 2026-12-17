@@ -1,10 +1,10 @@
-[% ' vim: syntax=golem
+[% ' vim: syntax=gosam
  %]program test
    use [% process_name asprefix=\_ %]config, only: ki, logfile, nlo_prefactors
    use [% process_name asprefix=\_ %]kinematics, only: dotproduct, boost_to_cms
    use [% process_name asprefix=\_ %]model, only: parse
    use [% process_name asprefix=\_ %]matrix, only: samplitude, &
-     & initgolem, exitgolem, ir_subtraction
+     & initgosam, exitgosam, ir_subtraction
    use [% process_name asprefix=\_ %]color, only: numcs, CA
    use [% process_name asprefix=\_ %]rambo, only: ramb
 
@@ -37,7 +37,7 @@
       print*, "No file 'param.dat' found. Using defaults"
    end if
 
-   call initgolem()
+   call initgosam()
 
    nlo_prefactors=0  ! Do not include any NLO prefactors in order to recognize
                      ! rational numbers for the pole coefficients
@@ -84,7 +84,7 @@
       & 1.0E+03 * (t2 - t1) / real(NEVT)
 
    close(logfile)
-   call exitgolem()
+   call exitgosam()
 
  contains
 
@@ -109,8 +109,6 @@ subroutine  print_parameters(scale2)
 
    if(reduction_interoperation.eq.0) then
       write(*,'(A1,1x,A15,A7)') "#", "reduction with ", "SAMURAI"
-   else if(reduction_interoperation.eq.1) then
-      write(*,'(A1,1x,A15,A7)') "#", "reduction with ", "GOLEM95"
    else if(reduction_interoperation.eq.2) then
       write(*,'(A1,1x,A15,A5)') "#", "reduction with ", "NINJA"
    end if
@@ -119,8 +117,6 @@ subroutine  print_parameters(scale2)
     & PSP_check.and.PSP_rescue) then
       if(reduction_interoperation_rescue.eq.0) then
          write(*,'(A1,1x,A12,A7)') "#", "rescue with ", "SAMURAI"
-      else if(reduction_interoperation_rescue.eq.1) then
-         write(*,'(A1,1x,A12,A7)') "#", "rescue with ", "GOLEM95"
       else if(reduction_interoperation_rescue.eq.2) then
          write(*,'(A1,1x,A12,A5)') "#", "rescue with ", "NINJA"
       end if

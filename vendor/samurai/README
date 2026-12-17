@@ -1,0 +1,28 @@
+SAMURAI 2.9.1
+=============
+
+Samurai reduces one-loop integrands at the integrand level. GoSam uses it
+as the rescue system for phase-space points that Ninja does not evaluate
+precisely enough.
+
+Authors: H. van Deurzen, P. Mastrolia, E. Mirabella, G. Ossola,
+         T. Reiter and F. Tramontano
+References: P. Mastrolia, G. Ossola, T. Reiter, F. Tramontano,
+            JHEP 1008 (2010) 080, arXiv:1006.0710;
+            H. van Deurzen, Acta Phys. Polon. B44 (2013) 2223
+Web: http://samurai.hepforge.org/
+License: GNU General Public License, version 3 or later (as GoSam).
+
+Version 2.9.1 is not distributed on its own: this copy of its sources is
+taken unchanged from the gosam-contrib 2.0 release
+(https://github.com/gudrunhe/gosam-contrib, tag gosam-contrib-2.0-20200904,
+directory samurai-2.9.1), with these changes for GoSam:
+- only the Fortran sources and the templates *.f90.in are kept;
+- the interface to the Golem95 integral library is removed (the file
+  mmisgolem.f90.in and the branch samurai_scalar=3 in mmasters.f90.in);
+- the file SOURCES lists the sources to compile.
+
+gosam.py compiles this copy when it installs its dependencies
+(src/python/gosam/util/dependencies.py). It fills the templates *.f90.in
+with the interfaces to OneLOop (avh_olo) and QCDLoop switched on and the
+one to LoopTools switched off, and builds libsamurai.a.

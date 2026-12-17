@@ -14,20 +14,20 @@
 #Write <`OUTPUT'> "     program.version match=\"[0-9]*\.([0-9])\" %"
 #Write <`OUTPUT'> "format=\"%%s\" %%]/)"
 [$ @end @if $]
-#Write <`OUTPUT'> "   ! The version of [$ golem.name
+#Write <`OUTPUT'> "   ! The version of [$ gosam.name
                          $] used for code generation"
 #Write <`OUTPUT'> "   integer, parameter, dimension(2) :: gosamversion %"
 #Write <`OUTPUT'> "= (/[$
-@for elements golem.version delimiter=. $][$
+@for elements gosam.version delimiter=. $][$
    @select index
    @case 0 $][$ $_ $][$
    @case 1 $], [$ $_ $][$
    @end @select $][$
 @end @for $]/)"
-#Write <`OUTPUT'> "   ! The SVN revision of [$ golem.name
+#Write <`OUTPUT'> "   ! The SVN revision of [$ gosam.name
                          $] used for code generation"
 #Write <`OUTPUT'> "   integer, parameter :: gosamrevision %"
-#Write <`OUTPUT'> "= int(z\'[$ golem.revision $]\')"
+#Write <`OUTPUT'> "= int(z\'[$ gosam.revision $]\')"
 #Write <`OUTPUT'> "end module [$ process_name asprefix=\_ $]version"
 #Close <`OUTPUT'>
 off statistics;

@@ -5,7 +5,7 @@ PDFLATEX_OPT=
 BIBTEX=bibtex
 BIBTEX_OPT=
 
-GOLEM=gosam.py
+GOSAM=gosam.py
 
 .PHONY: all clean
 
@@ -21,7 +21,7 @@ all: refman.pdf devel.pdf
 	done
 
 template.tex:
-	${GOLEM} --format=LaTeX --template $@
+	${GOSAM} --format=LaTeX --template $@
 
 refman.pdf: template.tex refman.bib
 

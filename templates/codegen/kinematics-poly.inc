@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem
+[% ' vim: syntax=gosam
  %][%
 @for mandelstam non-zero %]
 @polynomial [%symbol%];[%

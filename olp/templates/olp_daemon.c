@@ -45,7 +45,7 @@ void cleanup(void)
 {
    if(serversock>=0) close(serversock);
    if(clientsock>=0) close(clientsock);
-#ifdef GOLEMEXTENSIONS
+#ifdef GOSAMEXTENSIONS
    OLP_Finalize();
 #endif
 }

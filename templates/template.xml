@@ -90,10 +90,6 @@
 		<file src="colorin.py" class="Multi">
 			<except if-option="abbrev.color" value="haggies" />
 		</file>
-		<file src="haggies-l1d.out" class="Kinematics">
-			<only if-internal="GENERATE_DERIVATIVES"/>
-			<except if-extension="formopt" />
-		</file>
 		<file src="haggies-l1c.in" class="Multi">
 			<except if-option="genUV" value="false" />
 			<except if-extension="formopt" />
@@ -103,16 +99,12 @@
 			<except if-extension="formopt" />
 		</file>
 
-		<file src="derive.frm" class="Kinematics">
-			<only if-extension="formopt" />
-			<only if-extension="derive" />
-		</file>
 		<file src="ninja.frm" class="Kinematics">
 			<only if-extension="formopt" />
 			<only if-extension="ninja" />
 		</file>
 		<file src="info.frm" class="Kinematics" />
-		<file src="golem.frm" class="Kinematics" >
+		<file src="gosam.frm" class="Kinematics" >
 		</file>
 		<file src="optimizeborn.hh" class="Integrals">
 			<only if-extension="formopt" />
@@ -124,9 +116,6 @@
 			<only if-extension="ninja" />
 		</file>
 		<file src="buildfortran.py" class="Kinematics">
-			<only if-extension="formopt" />
-		</file>
-		<file src="buildfortran_d.py" class="Kinematics">
 			<only if-extension="formopt" />
 		</file>
 		<file src="buildfortran_tn2.py" class="Kinematics">
@@ -225,15 +214,6 @@
 		<file src="groups.f90" class="Integrals"/>
 		<file src="scalar_cache.f90" class="Integrals"/>
 		<file src="globalsl1.f90" class="Kinematics"/>
-		<file src="precision_pjfry.f90" class="Model">
-			<only if-extension="pjfry"/>
-		</file>
-		<file src="pjfry95pg.f90" class="Model">
-			<only if-extension="pjfry"/>
-		</file>
-		<file src="pjfry_comb.f90" class="Model">
-			<only if-extension="pjfry"/>
-		</file>
 		<file src="custompropagator.f90" class="Model">
 			<only if-internal="CUSTOM_SPIN2_PROP"/>
 			<except if-file="exists" in-mode="normal" />
@@ -336,12 +316,6 @@
 				<except if-option="r2" value="only" />
 				<filter name="Fortran90" width="80"/>
 			</file>
-			<file src="golem95.f90" dest="golem95h%d.f90" arguments="helicity"
-				class="Integrals">
-				<only if-extension="golem95" />
-				<except if-option="r2" value="only" />
-				<filter name="Fortran90" width="80"/>
-			</file>
 			<file src="amplitude.f90" dest="amplitudeh%d.f90"
 				arguments="helicity" class="Integrals" />
 			<file src="globals.f90" class="Kinematics" />
@@ -369,11 +343,6 @@
             <except if-option="r2" value="only" />
             <filter name="Fortran90" width="80"/>
       </file>
-		<file src="golem95.f90"	class="Integrals">
-				<only if-extension="golem95" />
-				<except if-option="r2" value="only" />
-				<filter name="Fortran90" width="80"/>
-		</file>
 		<file src="ninja.f90" class="Integrals">
 				<only if-extension="ninja" />
 				<except if-option="r2" value="only" />

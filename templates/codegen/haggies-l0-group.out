@@ -1,4 +1,4 @@
-%=$[% ' vim: syntax=golem
+%=$[% ' vim: syntax=gosam
 %][% @with args prefix="arg."
 %]module     [$ process_name asprefix=\_ $]diagramsh[%arg.helicity%]l0[%
       arg.modsuffix %]

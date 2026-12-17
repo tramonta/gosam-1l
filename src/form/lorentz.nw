@@ -12,7 +12,7 @@
 \newcommand{\kslash}[1][{}]{\fmslash{k}_{#1}}
 \newcommand{\tr}[2][{}]{\Trace^{#1}\!\left\{{#2}\right\}}
 \newcommand{\form}{{\texttt{Form}}}
-\newcommand{\golem}{{\texttt{GOLEM}}}
+\newcommand{\gosam}{{\texttt{GOSAM}}}
 \newcommand{\bra}[1]{\langle #1 \vert}
 \newcommand{\brb}[1]{[ #1 \vert}
 \newcommand{\kea}[1]{\vert #1 \rangle}
@@ -55,7 +55,7 @@
 \begin{document}
 \begin{abstract}
 This document describes the implementation of wavefunctions and
-propagators in~\golem.
+propagators in~\gosam.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -230,7 +230,7 @@ the auxilliary field can also have values $1$ and $-1$ for
 left- and right-handed particles. This follows the CalcHEP convention.
 \begin{center}
 \begin{tabular}{rlc}
-Golem & CalcHEP & Expression\\
+GoSam & CalcHEP & Expression\\
 \hline
 $+1$ & `L' & $\frac{\pslash\Pi_+}{p^2}$ \\
 $-1$ & `R' & $\frac{\pslash\Pi_-}{p^2}$
@@ -529,7 +529,7 @@ and final state polarisation vectors:
    @<expression for massive $\varepsilon(k, 0)$@>;@}
 
 \TODO{}\textit{In cases where no massless vectors are in the process
-\golem\ chooses the procedure \texttt{SpLightConeSplitting} where a pair
+\gosam\ chooses the procedure \texttt{SpLightConeSplitting} where a pair
 of massive vectors $P$, $Q$ is split into a pair of light-like vectors
 $p$, $q$. The corresponding formul\ae\ for polarisation vectors have to
 be worked out. Since this case is for very specific processes only we

@@ -1,10 +1,8 @@
-noinst_LTLIBRARIES=libgolem_process[% process_name assuffix=\_ %]_sum.la
-libgolem_process[% process_name assuffix=\_ %]_sum_la_SOURCES= \
+noinst_LTLIBRARIES=libgosam_process[% process_name assuffix=\_ %]_sum.la
+libgosam_process[% process_name assuffix=\_ %]_sum_la_SOURCES= \
 	globals.f90 amplitude.f90[%
 @select r2
 @case implicit explicit off %][%
-   @if extension golem95 %] golem95.f90[%
-   @end @if %][%
    @if extension samurai %] samurai.f90[%
    @end @if %][%
    @if extension ninja %] ninja.f90[%
@@ -30,8 +28,6 @@ libgolem_process[% process_name assuffix=\_ %]_sum_la_SOURCES= \
    @case implicit explicit off %][%
       @for elements topolopy.keep.virt %] \
 	d[%$_%]l1.f90[%
-         @if internal GENERATE_DERIVATIVES %] d[%$_%]l1d.f90[%
-         @end @if %][%
          @if extension ninja %] d[%$_%]l131.f90  d[%$_%]l132.f90  d[%$_%]l121.f90[%
          @end @if %][%
       @end @for %][%
@@ -43,9 +39,6 @@ nodist_pkginclude_HEADERS=[%
 	process_name asprefix=\_ %]amplitude.mod[%
 @select r2
 @case implicit explicit off %][%
-   @if extension golem95 %] \
-        [% process_name asprefix=\_ %]golem95.mod[%
-   @end @if %][%
    @if extension samurai %] \
 	[% process_name asprefix=\_ %]samurai.mod[%
    @end @if %][%
@@ -86,11 +79,11 @@ nodist_pkginclude_HEADERS=[%
 CLEANFILES=$(nodist_pkginclude_HEADERS)
 ACLOCAL_AMFLAGS=-I m4
 
-AM_FCFLAGS=$(GOLEM_CONFIG_FCFLAGS) -I../common[%
+AM_FCFLAGS=$(GOSAM_CONFIG_FCFLAGS) -I../common[%
    @for helicities generated %] \
 	   -I../helicity[%helicity%][%
    @end @for %]
-AM_LDFLAGS=$(GOLEM_CONFIG_LDFLAGS)
+AM_LDFLAGS=$(GOSAM_CONFIG_LDFLAGS)
 
 GENERATED_SRC=[%
 @if generate_lo_diagrams %][%
@@ -117,8 +110,6 @@ GENERATED_SRC=[%
    @end @select %][%
    @for elements topolopy.keep.virt %] \
 	d[%$_%]l1.f90[%
-      @if internal GENERATE_DERIVATIVES %] d[%$_%]l1d.f90[%
-      @end @if %][%
       @if extension ninja %] d[%$_%]l131.f90  d[%$_%]l132.f90  d[%$_%]l121.f90[%
       @end @if %][%
    @end @for %][%

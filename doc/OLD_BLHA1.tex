@@ -151,7 +151,7 @@ supplements the options given in the configuration files.
       See also option `\texttt{-C}'.
 \item[\texttt{-C}, \texttt{--no-defaults}]
       The script will not search for configuration
-      files (\texttt{.golem} and \texttt{golem.in}) in the standard locations
+      files (\texttt{.gosam} and \texttt{gosam.in}) in the standard locations
       (\gosamv{} installation directory, user's home directory and
       current working directory).
 \item[\texttt{-f}, \texttt{--force}] Overwrite contract files without asking.
@@ -257,7 +257,7 @@ of \texttt{gosam.py --olp},
 
 \subsection{Advanced Usage}
 The core functionality of the script \texttt{gosam.py --olp} is implemented
-by the function \texttt{golem.util.olp.process\_order\_file}, which has the
+by the function \texttt{gosam.util.olp.process\_order\_file}, which has the
 the following signature:
 \begin{example}
 process\_order\_file(order\_file\_name, out\_file, out\_dir,\\
@@ -276,7 +276,7 @@ process\_order\_file(order\_file\_name, out\_file, out\_dir,\\
    contract file.
 \item[\texttt{out\_dir}] (character string) name of an existing directory
    to which all matrix-element files will be written.
-\item[\texttt{conf}] (\texttt{golem.util.config.Properties})
+\item[\texttt{conf}] (\texttt{gosam.util.config.Properties})
    configuration shared by all subprocesses.
 \item[\texttt{templates}] (character string) template directory or
    name of an XML-file.
@@ -287,26 +287,26 @@ The return value is zero in case of a success and one if an error occurred.
 
 A list of options read from default config files can be obtained by
 the function
-\texttt{golem.util.main\_misc.find\_config\_files()}. The following
+\texttt{gosam.util.main\_misc.find\_config\_files()}. The following
 example suggests the usage of the interface from a \python{}-based
 Monte Carlo program
 \begin{lstlisting}[language=python]
 import os
-import golem
+import gosam
 
 # Monte Carlo program prepars the process
 # and writes order file proc.olo ...
 # (not shown in example)
 
-conf = golem.util.main_misc.find_config_files()
+conf = gosam.util.main_misc.find_config_files()
 f = open("proc.olc", 'w')
 os.mkdir("proc/")
 
 # Add own options
-conf[golem.properties.model] = \
+conf[gosam.properties.model] = \
    "FeynRules, \${HOME}/models/mssm_ufo"
-conf[golem.properties.fc_bin] = "gfortran"
-err_flag = golem.util.olp.process_order_file(\
+conf[gosam.properties.fc_bin] = "gfortran"
+err_flag = gosam.util.olp.process_order_file(\
    "proc.olo", f, "proc/", conf)
 
 if err_flag > 0:

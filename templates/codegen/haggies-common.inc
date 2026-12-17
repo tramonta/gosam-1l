@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem
+[% ' vim: syntax=gosam
 	%]
 	abb... : complex;
 

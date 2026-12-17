@@ -1,12 +1,12 @@
 Metadata-Version: 1.1
 Name: gosam
-Version: 2.0
+Version: 2.5
 Summary: GoSam, An Automated One-Loop Matrix Element Generator
 Home-page: http://projects.hepforge.org/gosam/
-Author: GoSam Collaboration
+Author: Mauro Chiesa, Renato Maria Prisco, Francesco Tramontano
 Author-email: <gosam@hepforge.org>
 License: License :: OSI Approved :: GNU General Public License (GPL)
-Download-URL: http://projects.hepforge.org/gosam/downloads/gosam-1.0.tar.gz
+Download-URL: http://projects.hepforge.org/gosam/downloads/gosam-2.5.tar.gz
 Description: 				GoSam is a matrix element generator for one-loop
         				amplitudes in quantum field theories.
         				
@@ -19,6 +19,6 @@ Classifier: Intended Audience :: Science/Research
 Classifier: Natural Language :: English
 Classifier: Operating System :: POSIX
 Classifier: Programming Language :: Fortran
-Classifier: Programming Language :: Python 2.6
+Classifier: Programming Language :: Python :: 3
 Classifier: Topic :: Scientific/Engineering :: Physics
-Provides: gosam (2.0)
+Provides: gosam (2.5)

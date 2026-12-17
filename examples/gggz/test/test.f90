@@ -1,6 +1,6 @@
 program     test
    use gggz_config, only: ki, debug_lo_diagrams, debug_nlo_diagrams
-   use gggz_matrix, only: initgolem, exitgolem
+   use gggz_matrix, only: initgosam, exitgosam
    use gggz_kinematics, only: inspect_kinematics, init_event
    implicit none
 
@@ -33,7 +33,7 @@ program     test
    end if
 
    call setup_parameters()
-   call initgolem()
+   call initgosam()
 
    call load_reference_kinematics(vecs, scale2)
 
@@ -86,7 +86,7 @@ program     test
       close(unit=gosamlogf)
    end if
 
-   call exitgolem()
+   call exitgosam()
 
 contains
 

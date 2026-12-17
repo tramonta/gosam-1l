@@ -1,8 +1,8 @@
 # vim: ts=3:sw=3:expandtab
 #@modelproperty: supports ewchoose
-from golem.model.particle import Particle
-from golem.model import MODEL_OPTIONS
-import golem.util.tools
+from gosam.model.particle import Particle
+from gosam.model import MODEL_OPTIONS
+import gosam.util.tools
 from math import sqrt
 
 model_name = "Standard Model in Feynman Gauge (Diagonal CKM)"
@@ -679,7 +679,7 @@ def init_ew(e_one=False,**options):
    else:
       raise Exception("Invalid EW Scheme.")
    if e_one:
-      if "e" in functions.keys():
+      if "e" in list(functions.keys()):
          functions["e"] = "1"
 #---#] def init_ew:
 #---#[ def ew_gosam_choice:
@@ -742,8 +742,8 @@ def init():
    of ew scheme as specified in the file config.f90
 
    """
-   from golem.model.particle import simplify_model
-   from golem.model import MODEL_OPTIONS, MODEL_ONES
+   from gosam.model.particle import simplify_model
+   from gosam.model import MODEL_OPTIONS, MODEL_ONES
    global particles, parameters, types, functions
 
    ew_input = {}
@@ -762,24 +762,24 @@ def init():
    keys = MODEL_OPTIONS
 
    icount = 0
-   for key, value in MODEL_OPTIONS.items():
+   for key, value in list(MODEL_OPTIONS.items()):
       if key in ["mZ", "mW", "alpha_m1", "GF", "e", "sw"]:
          ew_input[key] = value
          icount += 1
 
    input_params = set(ew_input.keys())
 
-   ones=golem.model.MODEL_ONES
+   ones=gosam.model.MODEL_ONES
    eone = False
 
    gosam_choice = int(ew_gosam_choice(input_params, icount))
    param=""
 
-   golem.util.tools.debug("GS: %r" % gosam_choice)
-   #golem.util.tools.debug("user: %r" % user_choice)
-   #golem.util.tools.debug("ewchoose: %r" % ewchoose)
+   gosam.util.tools.debug("GS: %r" % gosam_choice)
+   #gosam.util.tools.debug("user: %r" % user_choice)
+   #gosam.util.tools.debug("ewchoose: %r" % ewchoose)
 
-   for item in DEFAULT.keys():
+   for item in list(DEFAULT.keys()):
       if item in ones:
          if item != "e":
             raise Exception("%s is set to one: GoSam cannot handle this EW Scheme" % item)
@@ -787,21 +787,21 @@ def init():
             eone = True
 
    for key in ["mZ", "alpha_m1", "GF"]:
-      if key in MODEL_OPTIONS.keys():
+      if key in list(MODEL_OPTIONS.keys()):
          ew_input[key] = MODEL_OPTIONS[key]
          param+= "%s = %s\n"  % (key, MODEL_OPTIONS[key])
       else:
          ew_input[key] = DEFAULT[key]
    keys["ewchoose"] = False
 
-   for key, value in MODEL_OPTIONS.items():
+   for key, value in list(MODEL_OPTIONS.items()):
       if key in parameters:
          try:
             sval = str(value)
             fval = float(sval)
             parameters[key] = sval
          except ValueError:
-            golem.util.tools.warning(
+            gosam.util.tools.warning(
             "Model option %s=%r not in allowed range." % (key, value),
             "Option ignored")
 

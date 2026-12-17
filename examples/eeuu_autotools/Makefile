@@ -38,7 +38,7 @@ clean:
 	$(MAKE) -C test clean
 	-$(MAKE) -C virtual uninstall
 	-$(MAKE) -C virtual clean
-	rm -f virtual/.golem.dir
+	rm -f virtual/.gosam.dir
 	rm -f virtual/Makefile
 	rm -fr include
 	rm -fr lib lib64

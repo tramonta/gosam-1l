@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem
+[% ' vim: syntax=gosam
  %]module     [% process_name asprefix=\_%]rambo
    use [% process_name asprefix=\_ %]config, only: ki
    implicit none

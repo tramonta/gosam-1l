@@ -1,4 +1,4 @@
-[%' vim: sw=3:syntax=golem
+[%' vim: sw=3:syntax=gosam
 '%]module     [% process_name asprefix=\_ %]util
    use [% process_name asprefix=\_ %]color, only: numcs
    use [% process_name asprefix=\_ %]config, only: ki

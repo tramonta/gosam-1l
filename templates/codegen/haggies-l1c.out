@@ -1,5 +1,5 @@
 %=$[$ 
- ' vim: ts=3:sw=3:syntax=golem
+ ' vim: ts=3:sw=3:syntax=gosam
 $]module     [$ process_name asprefix=\_
 				$][% output.file match=".*/(d\\d+h\\d+l1c).f90" format ="%s"%]
    ! file:      [% output.file %]

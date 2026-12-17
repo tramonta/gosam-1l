@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem
+[% ' vim: syntax=gosam
 %]module     [% process_name asprefix=\_ %]dipoles
    use [% process_name asprefix=\_ %]config, only: ki
    use [% process_name asprefix=\_ %]color, only: gammaF, gammaA, &

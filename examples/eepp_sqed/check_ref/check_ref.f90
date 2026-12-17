@@ -17,7 +17,7 @@ program check_ref
 ! For 2->3 the subtraction is NOT applied: the photon virtuality differs
 ! between diagrams there (see the printed lines).
 use PROC_config, only: ki, nlo_prefactors
-use PROC_matrix, only: initgolem, exitgolem, samplitude
+use PROC_matrix, only: initgosam, exitgosam, samplitude
 use PROC_model, only: alpha, me, mmu, mtau, mW
 #ifdef NOVP
 ! process generated with PROC_novp.rc (vacpol=false, in virtual_novp/)
@@ -50,7 +50,7 @@ vecs(4,:) = ref(3,:)   ! phi- = pi-  (5th leg, if any: the photon)
 if (vacpol) stop "virtual_novp was not generated with vacpol=false"
 write(*,'(A)') " variant: NO vacuum polarisation (virtual_novp, vacpol=false)"
 #endif
-call initgolem()        ! init_functions + ew_ren with the values above
+call initgosam()        ! init_functions + ew_ren with the values above
 nlo_prefactors = 2
 
 s = 2.0_ki*(ref(1,1)*ref(2,1) - sum(ref(1,2:4)*ref(2,2:4))) + 2.0_ki*me**2
@@ -82,7 +82,7 @@ write(*,'(A,2ES23.15,ES11.2)') " 4*VIRT   GoSam, ref, rel.diff: ", 4*amp(1), vir
 end if
 write(*,'(A,ES23.15)')         " VIRTUAL  via mu^2=s + pole*ln(lambda^2/s): ", fin_shift
 write(*,'(A,2ES23.15)')        " poles (1/eps, 1/eps^2) at mu^2=lambda^2: ", amp(2), amp(3)
-call exitgolem()
+call exitgosam()
 
 contains
 

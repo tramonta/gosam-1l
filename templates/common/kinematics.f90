@@ -1,8 +1,8 @@
-[%' vim: sw=3:syntax=golem
+[%' vim: sw=3:syntax=gosam
    Template file for <process_dir>/kinematics.f90
 
    This template should be processed by
-   golem.templates.Kinematics.KinematicsTemplate
+   gosam.templates.Kinematics.KinematicsTemplate
 '%]module     [% process_name asprefix=\_ %]kinematics
    use [% process_name asprefix=\_%]config, only: ki
    use [% process_name asprefix=\_ %]model

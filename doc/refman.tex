@@ -10,10 +10,9 @@
 \input lstolp
 %\definecolor{lstbg}{rgb}{0.9,0.9,0.9}
 %\lstset{basicstyle=\tt,backgroundcolor=\color{lstbg}}
-\newcommand{\gosamversion}{{2{.}0}}
+\newcommand{\gosamversion}{{2{.}5}}
 \newcommand{\gosam}{{\sc GoSam}\xspace}
 \newcommand{\gosamv}[1][\gosamversion]{{\sc GoSam}\xspace}
-\newcommand{\golemVC}{{\tt golem95C}\xspace}
 \newcommand{\packagename}{{gosam-\gosamversion}}
 \newcommand{\hepforge}{{\sc HepForge}\xspace}
 
@@ -81,7 +80,6 @@ by generating Feynman diagrams and translating
 the corresponding one-loop expressions into a form where the integrand
 can be reduced and evaluated numerically with either
 \ninja~\cite{Mastrolia:2012bu,vanDeurzen:2013saa,Peraro:2014cba}
-or \golemVC~\cite{Golem95:2008,Cullen:2011kv,Guillet:2013msa}
 or \samurai~\cite{Mastrolia:2010nb,vanDeurzen:2013pja}.
 %or \pjfry~\cite{Yundin:2011,Fleischer:2010sq}.
 A file containing the pictorial represenation of the diagrams along with other information 
@@ -317,23 +315,18 @@ Alternatively, it can also be obtained separately from the URL
 \haggies requires \texttt{Java} in version~1{.}5 or higher.
 %The current version of \gosamv requires \haggies{} in version 1{.}1 or higher.
 
-\marginlabel{\ninja/\golemVC/\samurai (3)}
-For one-loop calculations, at least one of these three libraries is
-required. 
-%If the program is used for the extraction of the $R_2$ term
-%only, the libraries are not required.\\
-The libraries are already distributed with the code and compiled by the install script.
-Alternatively, 
-\begin{itemize}
-\item \golemVC can be downloaded from\\
-\url{https://golem.hepforge.org}.
-\item \samurai can be downloaded from\\
-\url{http://samurai.hepforge.org}.
-\item \ninja can be downloaded from\\
-\url{http://ninja.hepforge.org}.
-%\item \pjfry can be obtained via \texttt{git} from
-%r\url{https://github.com/Vayu/PJFry/}.
-\end{itemize}
+\marginlabel{\ninja/\samurai (3)}
+For one-loop calculations the generated code needs \ninja{} and
+{\sc OneLOop} (default reduction), \samurai{} (rescue system, by default
+with the scalar integrals of {\sc OneLOop}) and {\sc QCDLoop}
+(alternative scalar integrals for \samurai).
+The first time \texttt{gosam.py} generates a process, it either
+downloads \ninja, {\sc OneLOop} and {\sc QCDLoop} from the sites of
+their authors and compiles them, together with the copy of \samurai{}
+distributed with \gosam{} in \texttt{vendor/samurai}, in
+\texttt{share/gosam/vendor}, or it uses libraries that are already
+installed. The command \texttt{gosam.py --setup-dependencies} repeats
+this step.
 
 \marginlabel{\texttt{refrep.cls} (3)} The generation of documentation (optional)
 is based on the \LaTeX-class \texttt{refrep}, which may not be
@@ -442,7 +435,7 @@ The output directory is assumed to be in the relative path
 16 qgraf.verbatim.nlo=
 17 polvec=numerical
 18 diagsum=True
-19 reduction_programs=ninja,golem95,samurai
+19 reduction_programs=ninja,samurai
 20 extensions=shared
 21 debug=nlo
 22 select.lo=
@@ -486,8 +479,6 @@ The output directory is assumed to be in the relative path
 60 ninja.ldflags=
 61 samurai.fcflags=
 62 samurai.ldflags=
-63 golem95.fcflags=
-64 golem95.ldflags=
 65 r2=explicit
 66 symmetries=family,generation
 67 crossings=
@@ -524,7 +515,7 @@ be used in order to generate and evaluate the diagrams.
 How to import models in {\tt UFO} or {\tt LanHep} format is described in 
 section \ref{sec:model}.
 %It is only possible to refer to files that are located in
-%\texttt{\$GOLEMPATH/models}.
+%\texttt{\$GOSAMPATH/models}.
 The default for this field is {\tt smdiag}, i.e. the built-in Standard Model file
 with a diagonal CKM matrix.
 \item[6] The option \texttt{model.options} can be used to pass options 
@@ -639,7 +630,7 @@ The default is {\tt helsum = False}.
 \item[20] The option \texttt{reduction\_programs} 
 allows to choose the amplitude reduction method. If several choices are given, 
 the code is produced such that the reduction methods can be switched at runtime.
-The default is {\tt ninja,golem95}.
+The default is {\tt ninja,samurai}.
 \item[21] {\tt extensions}: 
 this option  contains a list of useful extensions
 to the core of the program, which operate at the code generation stage. 
@@ -692,12 +683,12 @@ associated with the UV counterterms.   The default is  {\tt True}.
  \tHV{} scheme (CDR).                      
 Implemented for QCD only, works only with the built-in model files.    The default is  {\tt True}.
 \item[33] \texttt{reduction\_interoperation}: denotes the reductuion libraries to be used. 
-  Possible values are: ninja, samurai, golem95 (listing all of them simultaneously is possible). 
+  Possible values are: ninja, samurai. 
   A value of -1 lets \gosam{} decide.
   See {\tt common/config.f90} for details.                              
 \item[34] \texttt{reduction\_interoperation\_rescue}: specifies the reduction library to be used to rescue `unstable points'. A value of -1 lets \gosam{} decide.
 \item[35] \texttt{samurai\_scalar}: integer which specifies the library \samurai{} 
-chooses for the basis integrals. 1: {\sc QCDLoop}, 2: {\sc OneLOop}, 3: \golemVC. The default is 2. 
+chooses for the basis integrals. 1: {\sc QCDLoop}, 2: {\sc OneLOop}. The default is 2. 
 \item[36] \texttt{nlo\_prefactors}:  can take the integer values 0,1,2, which have the        
     following meaning:    
     \begin{enumerate}                                          
@@ -792,7 +783,7 @@ and not used when the code is interfaced to an external Monte
 Carlo using the new BLHA standards.
 The default value is 6.
 \item[47] \texttt{PSP\_chk\_li4} Sets the same variable in config.f90. Similar to \texttt{PSP\_chk\_li2,}
-but for the rescue system (by default Golem95).
+but for the rescue system (by default \samurai).
 %
 It is the threshold to declare a PSP as bad point in the rescue system,
 based on the precision of the pole part in comparison to the
@@ -865,10 +856,6 @@ An automatic search is attempted if left empty.
 \item[62] \texttt{samurai.fcflags}:  compiler flags to compile with \samurai.
 An automatic search is attempted if left empty.
 \item[63] \texttt{samurai.ldflags}: LDFLAGS required to link the \samurai{} library.
-An automatic search is attempted if left empty. 
-\item[64] \texttt{golem95.fcflags}: compiler flags to compile with \golemVC{}.
-An automatic search is attempted if left empty. 
-\item[65] \texttt{golem95.ldflags}:  LDFLAGS required to link the \golemVC{} library.
 An automatic search is attempted if left empty. 
 \item[66] \texttt{r2}: treatment of the rational part $R_2$. The possibilities are
 \begin{itemize}
@@ -952,7 +939,7 @@ configurations onto one single helicity and perform the corresponding book-keepi
 
 Before invoking \texttt{make source}, 
 this directory only contains the makefiles. After the full code
-generation, for each diagram three classes of files are created: The
+generation, for each diagram two classes of files are created: The
 basic algebraic expressions for the individual one-loop diagrams are
 contained in the files {\tt d*h*l1.txt} in an optimized format. The
 files {\tt d*h*l1.prc} contain the expressions of the numerators as 
@@ -960,21 +947,14 @@ polynomials in the loop momentum. The corresponding {\tt Fortran} files
 are {\tt d*h*l1.f90} and {\tt abbrevd*h*.f90}, where the latter
 contains the abbreviations. 
 
-Files generated with the {\tt derive} option  are
-named {\tt d*h*l1d.*}, while the input files
-for \ninja{}  are named {\tt d*h*l1*.*}. 
-In more detail, the three categories of files are named as follows:\\
+The input files for \ninja{} are named {\tt d*h*l1*.*}.
+In more detail, the two categories of files are named as follows:\\
 {\tt
 \# Diagrams:\\
  d*h*l1.prc\\
  d*h*l1.txt\\
  d*h*l1.f90\\
  abbrevd*h*.f90
-
-\# Derive:\\
- d*h*l1d.hh\\
- d*h*l1d.txt\\
- d*h*l1d.f90
 
 \# Ninja:\\
  d*h*l1.hh\\
@@ -1006,11 +986,11 @@ programs. For details, run
 {\tt \$ sh ./config.sh -help}.
 
 %\marginlabel{\tt process.hh} contains the process dependent definitions
-%for \form. This file is used by \texttt{codegen/golem.frm} to generate the expressions
+%for \form. This file is used by \texttt{codegen/gosam.frm} to generate the expressions
 %for each diagram in every helicity configuration.
 %\marginlabel{\tt process.dat} contains the on-shell conditions, the number of
 %incoming particles and an expression for momentum conservation. This
-%file is needed by the program \texttt{golem-analyzer.py}.
+%file is needed by the program \texttt{gosam-analyzer.py}.
 %\marginlabel{\tt func.txt} Defines dependencies between parameters of the model files.
 
 \marginlabel{\tt Makefile.conf} This files contains the settings
@@ -1105,7 +1085,7 @@ before reduction. These lead to an important gain in efficiency, both
 when using integrand reduction methods, as well as 
 classical tensor reduction techniques. Details about the way diagrams
 are grouped can be found in~\cite{Cullen:2011ac}. This feature is
-still present when \samurai{} or \golemVC{} are used to reduce the
+still present when \samurai{} is used to reduce the
 amplitudes.
 %, whereas it is not implemented for the new integrand
 %reduction method based on the Laurent expansion\cite{Mastrolia:2012bu}
@@ -1175,42 +1155,6 @@ In this case, \gosam{} will choose explicit reference vectors automatically.
 If the user wants to specify his/her preferred reference vectors, 
 this can be done using the option {\tt reference-vectors=\ldots}
 in the process card.
-
-\subsection{The extension {\tt derive}}
-
-The {\tt derive} feature generates code to access the tensor coefficients
-of each diagram or group of diagrams individually.
-While it has been among the possible keywords for the 
-{\tt extensions} option in \gosam-1.0 already, it now has been promoted to 
-be used by default in the context of  tensorial reconstruction~\cite{Heinrich:2010ax}.
-It improves both the speed and the
-precision of tensorial reconstruction and makes connection to other reduction methods.
-
-The idea behind it is to compute the numerator $\mathcal{N}(\hat{q})$ 
-%--- we suppress the discussion of the second argument $\mu^2$ ---
-from a Taylor series
-\begin{equation}
-\mathcal{N}(\hat{q})=\mathcal{N}(0)
-+ \hat{q}^\mu
-  \frac{\partial}{\partial\hat{q}_\mu}\mathcal{N}(\hat{q})\vert_{q=0}
-+ \frac1{2!}\hat{q}^\mu\hat{q}^\nu
-  \frac{\partial}{\partial\hat{q}_\mu}
-  \frac{\partial}{\partial\hat{q}_\nu}
-  \mathcal{N}(\hat{q})\vert_{q=0} + \ldots
-\end{equation}
-In this form one can read off a one-to-one correspondence between derivatives at
-$\hat{q}=0$ and the coefficients of the tensor integrals.
-
-%\paragraph{Implementation.}
-At a technical level, 
-the files \texttt{helicity*/d*h*l1d.f90} contain the routines
-\texttt{derivative($\mu^2$, [$i_1$], [$i_2$],\dots)} and\\
-\texttt{reconstruct\_d*(coeffs)}, where the latter is only generated in
-conjunction with the extension \texttt{golem95}, and \texttt{coeffs} is
-a type which comprises all coefficients of a diagram of a certain rank.
-The number of optional indices $i_1$, $i_2$, \dots 
-determine which derivative should be returned. The subroutine
-\texttt{reconstruct\_d*} also takes into account the proper symmetrisation.
 
 \subsection{Customization}
 \paragraph{Runtime parameters.}
@@ -1299,7 +1243,6 @@ Examples of options contained in \texttt{config.f90} are
 \texttt{use\_sorted\_sum} & controls if the diagrams are summed using
     the algorithm Malcolm~\cite{Malcolm:1970}, which reduces the error
     accumulated in presence of large cancellations.\\
-\texttt{tens\_rec\_by\_derivatives} & controls whether the tensorial reconstruction method is used.
 \end{tabular}
 \end{maxipage}
 
@@ -1557,7 +1500,7 @@ certain threshold, either the point is discarded or the evaluation of the amplit
 repeated by means of a safer, albeit less efficient procedure. This procedure is
 traditionally called ``rescue system''.
 
-Apart from improvements in the stability of the reduction itself, which are provided by the new versions of \samurai{} and \golemVC, and in particular by the new reduction algorithm \ninja,  the new version of \gosam{} also has a more refined rescue system as compared to version 1.0. 
+Apart from improvements in the stability of the reduction itself, which are provided by the new versions of \samurai{}, and in particular by the new reduction algorithm \ninja,  the new version of \gosam{} also has a more refined rescue system as compared to version 1.0. 
 
 A first commonly used approach relies on the comparison between the numerical values of the
 infrared pole coefficients computed by the one-loop program with 
@@ -1715,8 +1658,8 @@ In order to maintain gauge invariance this affects the definition of the Weinber
 %\texttt{PYTHON\_PATH}. The following script emulates the
 %program \texttt{gosam.py}:
 %\begin{lstlisting}[language=python]
-%>>> from golem.util.config import Properties
-%>>> from golem.util.main_misc import *
+%>>> from gosam.util.config import Properties
+%>>> from gosam.util.main_misc import *
 %>>> props = Properties()
 %>>> props.setProperty("in", ["e+", "e-"])
 %>>> props.setProperty("out", ["t", "t~"])
@@ -1854,8 +1797,8 @@ Furthermore, the following predefined filters exist:
 \chapter{Conventions}
 \label{sec:conventions}
 
-\section{Conventions of \golemVC}
-The integral library \golemVC{} computes integrals of the form
+\section{Conventions of the integral libraries}
+The integral libraries used by \gosamv{} compute integrals of the form
 \begin{eqnarray}
 &&\mu^{2\varepsilon}\int\frac{\mathrm{d^D k}}{i\pi^{D/2}}\frac{k^{\mu_1}\cdots k^{\mu_r}}{%
 ((k+r_1)^2-m_1^2)\cdots(k+r_N)^2-m_N^2)}\nn\\
@@ -1876,8 +1819,8 @@ The commonly used integration measure for the internal momentum $k$ is
 \end{equation}
 
 \section{Conventions of \gosamv}
-The factor from above which does not go into the integral definition of
-\golemVC{} can be written as
+The factor from above which does not go into the definition of the
+integrals can be written as
 \begin{equation}
 \frac{(4\pi)^\varepsilon \cdot i}{(4\pi)^2}=
 \frac{(4\pi)^\varepsilon}{(2\pi)(4\pi)}\frac{i}{2}
@@ -2405,8 +2348,8 @@ models with large extra dimensions (LED).
 \marginlabel{\texttt{templates/}} Contains templates for the creation
 of the files in the process directory. The contents are transformed
 by the class\\
-\texttt{golem.util.parser.Template} and its subclasses
-in \texttt{golem.templates.*}. The translation of the templates is
+\texttt{gosam.util.parser.Template} and its subclasses
+in \texttt{gosam.templates.*}. The translation of the templates is
 controled by the file \texttt{templates.xml} of the same directory.
 
 \marginlabel{\texttt{src/python/}} All model independent \python modules

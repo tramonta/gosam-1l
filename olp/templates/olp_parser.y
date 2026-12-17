@@ -90,7 +90,7 @@ command_restart:
    RESTART EOL
    {
       if(restart_allowed) {
-#ifdef GOLEMEXTENSIONS
+#ifdef GOSAMEXTENSIONS
          OLP_Finalize();
 #endif
          OLP_Start(file_name, &flag);
@@ -170,7 +170,7 @@ command_parameter:
 command_option:
    OPTION NAME EQUALS INTEGER EOL
    {
-   #ifdef GOLEMEXTENSIONS
+   #ifdef GOSAMEXTENSIONS
       sprintf(string_buffer, "%s=%d", $2, $4);
       OLP_Option(string_buffer, &flag); 
       if (flag)
@@ -184,7 +184,7 @@ command_option:
    }
  | OPTION NAME EQUALS FLOAT EOL
    {
-   #ifdef GOLEMEXTENSIONS
+   #ifdef GOSAMEXTENSIONS
       sprintf(string_buffer, "%s=%24.16e", $2, $4);
       OLP_Option(string_buffer, &flag); 
       if (flag)
@@ -198,7 +198,7 @@ command_option:
    }
  | OPTION NAME EQUALS FLOAT COMMA FLOAT EOL
    {
-   #ifdef GOLEMEXTENSIONS
+   #ifdef GOSAMEXTENSIONS
       sprintf(string_buffer, "%s=%24.16e, %24.16e", $2, $4, $6);
       OLP_Option(string_buffer, &flag); 
       if (flag)

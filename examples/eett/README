@@ -6,8 +6,8 @@ NLO: O(alpha^2 * alpha_s^2)
 
 Z and photon exchange in the s-channel
 
-The result is compared to an analytic calculation with Form,
-which can be found in the directory form/.
+The result is compared to reference values from an analytic
+calculation with Form, which can be found in form/square.frm.
 
 References
 ----------

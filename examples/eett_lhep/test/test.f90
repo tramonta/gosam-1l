@@ -1,8 +1,7 @@
 program test
 use eett_config, only: ki, debug_lo_diagrams, debug_nlo_diagrams
-use eett_matrix, only: initgolem, exitgolem
+use eett_matrix, only: initgosam, exitgosam
 use eett_kinematics, only: inspect_kinematics, init_event
-use eett_groups, only: tear_down_golem95
 implicit none
 
 ! Note: I also did a cross-check with CalcHEP for the leading order.
@@ -10,10 +9,6 @@ implicit none
 !                     (A-A)               (A-Z)               (Z-Z)
 !        = 6.362069185063096
 
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! This example has an explicit dependence on golem95 because of the
-! analytic result
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ! unit of the log file
 integer, parameter :: logf = 27
@@ -42,7 +37,7 @@ if (debug_lo_diagrams .or. debug_nlo_diagrams) then
 end if
 
 call setup_parameters()
-call initgolem()
+call initgosam()
 
 call load_reference_kinematics(vecs, scale2)
 
@@ -50,7 +45,6 @@ call init_event(vecs)
 call inspect_kinematics(logf)
 
 call compute_gosam_result(vecs, scale2, gosam_amp)
-call tear_down_golem95()
 
 call compute_reference_result(vecs, scale2, ref_amp)
 
@@ -96,7 +90,7 @@ if (debug_lo_diagrams .or. debug_nlo_diagrams) then
    close(unit=gosamlogf)
 end if
 
-call exitgolem()
+call exitgosam()
 
 contains
 
@@ -126,7 +120,6 @@ subroutine     setup_parameters()
        !      & samurai_test, samurai_verbosity, samurai_scalar, &
        !      & reduction_interoperation
    use eett_model, only: Nf, Nfgen, mdlMtop, mdlMZ, mdlwZ, mdlSW
-   use analytic, only: include_Z
    implicit none
 
    renormalisation = 0
@@ -150,7 +143,6 @@ subroutine     setup_parameters()
    Nf    = 5.0_ki
    Nfgen = 1.0_ki
 
-   include_Z = .true.
 
    convert_to_cdr = .false.
 end subroutine setup_parameters
@@ -201,17 +193,18 @@ subroutine     compute_gosam_result(vecs, scale2, amp)
 end subroutine compute_gosam_result
 
 subroutine     compute_reference_result(vecs, scale2, amp)
-   use analytic
    implicit none
 
    real(ki), dimension(4, 4), intent(in) :: vecs
    real(ki), intent(in) :: scale2
    double precision, dimension(0:3), intent(out) :: amp
 
-   amp = reference_amp(vecs, scale2)
-
-   ! beta0 = (11.0d0 * CA - 4.0d0 * (Nf + 1.0d0) * TR) / 6.0d0
-   !amp(2) = amp(2) + lo_qcd_couplings * beta0 * amp(0)
+   ! Reference values at the phase-space point of load_reference_kinematics,
+   ! computed with the analytic result of form/square.frm.
+   amp(0) = 6.3620691850631088d0
+   amp(1) = 13.182472828302025d0 * amp(0)
+   amp(2) = 12.211527682032363d0 * amp(0)
+   amp(3) = 0.0d0
 
    do ic = 1, 2
       ch = channels(ic)

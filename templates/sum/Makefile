@@ -1,4 +1,4 @@
-[%' vim: syntax=golem
+[%' vim: syntax=gosam
 	 This template defines the Makefiles that go under
     <process_dir>/sum/
 '%]# vim: ts=3:sw=3
@@ -26,8 +26,6 @@ OBJECTS= \
 	globals.o amplitude.o[%
 @select r2
 @case implicit explicit off %][%
-   @if extension golem95 %] golem95.o[%
-   @end @if %][%
    @if extension samurai %] samurai.o[%
    @end @if %][%
    @if extension ninja %] ninja.o[%
@@ -59,9 +57,6 @@ OBJECTS= \
 	@case implicit explicit off %][%
       @for elements topolopy.keep.virt %] \
 	d[%$_%]l1.o[%
-		   @if internal GENERATE_DERIVATIVES %] \
-	d[%$_%]l1d.o[%
-			@end @if %][%
 		   @if extension ninja %] \
 	d[%$_%]l131.o \
 	d[%$_%]l132.o \
@@ -94,9 +89,6 @@ GENERATED_SRC=[%
 	@case implicit explicit off %][%
       @for elements topolopy.keep.virt %] \
 	d[%$_%]l1.f90[%
-		   @if internal GENERATE_DERIVATIVES %] \
-	d[%$_%]l1d.f90[%
-			@end @if %][%
 		   @if extension ninja %] \
 	d[%$_%]l131.f90 \
 	d[%$_%]l132.f90 \

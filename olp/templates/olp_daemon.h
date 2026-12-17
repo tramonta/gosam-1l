@@ -1,7 +1,7 @@
 #ifndef __OLP_DAEMON_H__
 #define __OLP_DAEMON_H__
 
-#define GOLEMEXTENSIONS 1
+#define GOSAMEXTENSIONS 1
 
 #define PROGNAME "olp-daemon"
 #define PROGVER  "1.0"

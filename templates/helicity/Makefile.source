@@ -1,4 +1,4 @@
-[%' vim: syntax=golem
+[%' vim: syntax=gosam
 	 This template defines the Makefile.source that go under
     <process_dir>/helicity*/
 '%]# vim: ts=3:sw=3
@@ -132,18 +132,12 @@ DIAGRAMS_VIRT=[%
 @if helsum %][%
    @for elements topolopy.keep.virt %] \
 	d[%$_%]h[%helicity%]l1.prc[%
-	   @if internal GENERATE_DERIVATIVES %] \
-	d[%$_%]h[%helicity%]l1d.prc[%
-      @end @if %][%
    @end @for %][%
 @else %][%
 @select r2
 @case implicit explicit off %][%
    @for elements topolopy.keep.virt %] \
 	d[%$_%]h[%helicity%]l1.f90[%
-	   @if internal GENERATE_DERIVATIVES %] \
-	d[%$_%]h[%helicity%]l1d.f90[%
-      @end @if %][%
    @if extension ninja %] \
     d[%$_%]h[%helicity%]l131.f90 \
     d[%$_%]h[%helicity%]l132.f90 \
@@ -207,7 +201,7 @@ born.txt: ../diagrams-0.hh
 		-D CTFLG=0 \[%
 @end @if %]		
 		-D OUTFILE=d[%$_%]h[%helicity%]l0 \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 	@touch born-stamp[%
 @else %]
 d[%$_%]h[%helicity%]l0.txt: ../diagrams-0.hh
@@ -222,7 +216,7 @@ d[%$_%]h[%helicity%]l0.txt: ../diagrams-0.hh
 		-D CTFLG=0 \[%
 @end @if %]		
 		-D OUTFILE=d[%$_%]h[%helicity%]l0 \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 	@touch d[%$_%]h[%helicity%]l0-stamp
 d[%$_%]h[%helicity%]l0-stamp: d[%$_%]h[%helicity%]l0.txt[%
 @end @if%][%
@@ -245,7 +239,7 @@ born.txt: ../diagrams-0.hh $(TXT_TREE_STAMP)
 		-D CTFLG=0 \[%
 @end @if %]		
 		-D OUTFILE=d[%$_%]h[%helicity%]l0 \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 	@touch born-stamp[%
 @else %]
 d[%$_%]h[%helicity%]l0.txt: ../diagrams-0.hh
@@ -260,7 +254,7 @@ d[%$_%]h[%helicity%]l0.txt: ../diagrams-0.hh
 		-D CTFLG=0 \[%
 @end @if %]		
 		-D OUTFILE=d[%$_%]h[%helicity%]l0 \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 	@touch d[%$_%]h[%helicity%]l0-stamp
 d[%$_%]h[%helicity%]l0-stamp: d[%$_%]h[%helicity%]l0.txt[% 
 @end @if %][%
@@ -281,7 +275,7 @@ ct.txt: ../diagrams-0ct.hh
 		-D BORNFLG=5 \
 		-D CTFLG=1 \
 		-D OUTFILE=ct[%$_%]h[%helicity%] \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 	@touch ct-stamp[%
 @end @if%][%
 @else %][%
@@ -296,7 +290,7 @@ ct[%$_%]h[%helicity%].txt: ../diagrams-0ct.hh
 		-D BORNFLG=3 \
 		-D CTFLG=1 \
 		-D OUTFILE=ct[%$_%]h[%helicity%] \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 	@touch ct[%$_%]h[%helicity%]-stamp
 ct[%$_%]h[%helicity%]-stamp: ct[%$_%]h[%helicity%].txt[%
 @end @if%]
@@ -319,7 +313,7 @@ ct.txt: ../diagrams-0ct.hh $(TXT_CT_STAMP)
 		-D BORNFLG=-3 \
 		-D CTFLG=1 \
 		-D OUTFILE=ct[%$_%]h[%helicity%] \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 	@touch ct-stamp[%
 @end @if %][%
 @else %][%
@@ -334,7 +328,7 @@ ct[%$_%]h[%helicity%].txt: ../diagrams-0ct.hh
 		-D BORNFLG=4 \
 		-D CTFLG=1 \
 		-D OUTFILE=ct[%$_%]h[%helicity%] \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 	@touch ct[%$_%]h[%helicity%]-stamp
 ct[%$_%]h[%helicity%]-stamp: ct[%$_%]h[%helicity%].txt[%
 @end @if %][% 
@@ -379,7 +373,7 @@ d[%$_%]h[%helicity%]l0.txt: ../diagrams-0.hh
 		-D LOOPS=0 \
 		-D DIAG=[%$_%] \
 		-D OUTFILE=d[%$_%]h[%helicity%]l0 \
-		../codegen/golem.frm[%
+		../codegen/gosam.frm[%
    @if internal REQUIRE_FR5 %]
 d[%$_%]h[%helicity%]l0-fr.txt: d[%$_%]h[%helicity%]l0.txt[%
 	@end @if %][%
@@ -449,17 +443,11 @@ d[%$_%]h[%helicity%]l1.txt: ../diagrams-1.hh
 		-D GLOOPSIZE=[% loopsize group=grp %] \
 		-D GRANK=[% grank %] \
 		-D OUTFILE=d[%$_%]h[%helicity%]l1[%
-			@if internal GENERATE_DERIVATIVES %] \
-		-D GENERATEDERIVATIVES=1[%
-			@end @if %][%
-			@if internal DERIVATIVES_AT_ZERO %] \
-		-D DERIVATIVESATZERO=1[%
-			@end @if %][%
 			@if is_massive_bubble diagram=$_ %] \
 		-D "MASSIVEBUBBLE=[% massive_bubble_args diagram=$_ %]"[%
 			@end @if %][%
                 @if helsum %] \
-		../codegen/golem.frm[%
+		../codegen/gosam.frm[%
                 @else %][%
 			@if internal GENERATE_NINJA_TRIPLE %] \
 		-D GENERATENINJATRIPLE=1[%
@@ -467,48 +455,19 @@ d[%$_%]h[%helicity%]l1.txt: ../diagrams-1.hh
 			@if internal GENERATE_NINJA_DOUBLE %] \
 		-D GENERATENINJADOUBLE=1[%
 			@end @if %] \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 	@echo Form is optimizing loop diagram [%$_%] @ Helicity [%helicity%]
 	@$(FORM) $(FORM_OPT) \
 		-D OUTFILE=d[%$_%]h[%helicity%]l1 \
 		-D DIAG=[%$_%] \
-		-D RANK=[% rank %][%
-			@if internal DERIVATIVES_AT_ZERO %] \
-		-D DERIVATIVESATZERO=1[%
-			@end @if %] \
+		-D RANK=[% rank %] \
 		../codegen/finaloptimization.frm[%
                 @end @if helsum %][%
 	   @select abbrev.level @case diagram %]
 	@touch d[%$_%]h[%helicity%]l1-stamp
 d[%$_%]h[%helicity%]l1-stamp: d[%$_%]h[%helicity%]l1.txt[%
-@if internal GENERATE_DERIVATIVES %]
-d[%$_%]h[%helicity %]l1d.[% @if helsum %]prc[% @else %]txt[% @end @if %] : d[%$_%]h[%helicity %]l1.txt d[%$_%]h[%helicity%]l1-stamp
-	@echo Form is generating loop diagram derivatives [%$_%] @ Helicity [%helicity%]
-	@$(FORM) $(FORM_OPT) \
-		-w$(FORM_THREADS) \
-		-D OUTFILE=d[%$_%]h[%helicity%]l1 \
-		-D DIAG=[%$_%] \
-		-D RANK=[% rank %][%
-			@if internal DERIVATIVES_AT_ZERO %] \
-		-D DERIVATIVESATZERO=1[%
-			@end @if %][%
-                        @if helsum %] \
-                -D OUTSUFFIX=prc[%
-                        @else %] \
-                -D OUTSUFFIX=hh[%
-                        @end @if %]\
-		../codegen/derive.frm[%
 @if helsum %][%
-@else %][%
-   @for repeat rank inclusive=true var=rk %]
-	@echo Form is optimizing loop diagram [%$_%] rank [%rk%] @ Helicity [%helicity%]
-	@$(FORM) $(FORM_OPT) \
-		-D OUTFILE=d[%$_%]h[%helicity%]l1 \
-		-D DIAG=[%$_%] \
-		-D RANK=[% rk %] \
-		-D GENERATEDERIVATIVES=1 \
-		../codegen/finaloptimization.frm[%
-	@end @for%]
+@else %]
 d[%$_%]h[%helicity%]l1.f90: d[%$_%]h[%helicity%]l1.txt d[%$_%]h[%helicity%]l1-stamp
 	@echo Python is processing loop diagram [%$_%] @ Helicity [%helicity%]
 	@$(PYTHON) ../codegen/buildfortran.py \
@@ -519,25 +478,11 @@ d[%$_%]h[%helicity%]l1.f90: d[%$_%]h[%helicity%]l1.txt d[%$_%]h[%helicity%]l1-st
 		--QSIGN=[% sign %] \
 		--QSHIFT=[%shift%]
 abbrevd[%$_%]h[%helicity%].f90: d[%$_%]h[%helicity%]l1.f90[%
-@end @if %]
-d[%$_%]h[%helicity %]l1d-stamp: d[%$_%]h[%helicity%]l1d.txt
-	@touch d[%$_%]h[%helicity %]l1d-stamp
-d[%$_%]h[%helicity%]l1d.f90 : d[%$_%]h[%helicity%]l1d.txt d[%$_%]h[%helicity %]l1d-stamp
-	@echo Python is processing derivative [%$_%] @ Helicity [%helicity%]
-	@$(PYTHON) ../codegen/buildfortran_d.py \
-		-i $< \
-		--DIAGRAM=[%$_%] \
-		--GROUP=[%grp%]  \
-		--HELICITY=[%helicity%] \
-		--QSIGN=[%sign%] \
-		--QSHIFT=[%shift%] \
-		--RANK=[%rank%] \
-		--LOOPSIZE=[% loopsize diagram=$_ %][%
-		@end @if %][%
+@end @if %][%
 @if extension ninja %][%
 @if helsum %][%
 @else %]
-d[%$_%]h[%helicity %]l14.txt : d[%$_%]h[%helicity %]l1.txt d[%$_%]h[%helicity %]l1d-stamp
+d[%$_%]h[%helicity %]l14.txt : d[%$_%]h[%helicity %]l1.txt d[%$_%]h[%helicity %]l1-stamp
 	@echo Form is optimizing loop diagram [%$_%] for ninja @ Helicity [%helicity%]
 	@$(FORM) $(FORM_OPT) \
 		-D OUTFILE=d[%$_%]h[%helicity%]l1 \
@@ -653,7 +598,7 @@ d[%$_%]h[%helicity%]l121.f90 : d[%$_%]h[%helicity%]l14.txt d[%$_%]h[%helicity%]l
 @if generate_nlo_virt %][%
    @for groups var=grp rank=grank %][%
 	   @for diagrams group=grp %]
-d[%$_%]h[%helicity%]l1.txt [% @if internal GENERATE_DERIVATIVES %] d[%$_%]h[%helicity%]l1d.txt [% @end @if %]d[%$_%]h[%helicity %]l1.abb: ../diagrams-1.hh
+d[%$_%]h[%helicity%]l1.txt d[%$_%]h[%helicity %]l1.abb: ../diagrams-1.hh
 	@echo Form is processing loop diagram [%$_%] @ Helicity [%helicity%]
 	@$(FORM) $(FORM_OPT) \
 		-w$(FORM_THREADS)[%
@@ -668,16 +613,10 @@ d[%$_%]h[%helicity%]l1.txt [% @if internal GENERATE_DERIVATIVES %] d[%$_%]h[%hel
 		-D GLOOPSIZE=[% loopsize group=grp %] \
 		-D GRANK=[% grank %] \
 		-D OUTFILE=d[%$_%]h[%helicity%]l1[%
-			@if internal GENERATE_DERIVATIVES %] \
-		-D GENERATEDERIVATIVES=1[%
-			@end @if %][%
-			@if internal DERIVATIVES_AT_ZERO %] \
-		-D DERIVATIVESATZERO=1[%
-			@end @if %][%
 			@if is_massive_bubble diagram=$_ %] \
 		-D "MASSIVEBUBBLE=[% massive_bubble_args diagram=$_ %]"[%
 			@end @if %] \
-		../codegen/golem.frm
+		../codegen/gosam.frm
 d[%$_%]h[%helicity%]l1.f90: d[%$_%]h[%helicity%]l1.txt
 	@echo Haggies is processing loop diagram [%$_%] @ Helicity [%helicity%]
 	@$(HAGGIES) $(HAGGIES_OPT) \
@@ -689,20 +628,6 @@ d[%$_%]h[%helicity%]l1.f90: d[%$_%]h[%helicity%]l1.txt
 			d[%$_%]h[%helicity%]l1.dat \
 			| sed 's/extrasymbols=//')) \
 		-o $@ $<[%
-		@if internal GENERATE_DERIVATIVES %]
-d[%$_%]h[%helicity%]l1d.f90: d[%$_%]h[%helicity%]l1d.txt
-	@echo Haggies is processing derivatives [%$_%] @ Helicity [%helicity%]
-	@$(HAGGIES) $(HAGGIES_OPT) \
-		-D GROUP=[%grp%] -D DIAGRAM=[%$_%] -D HELICITY=[%helicity%] \
-		-D QSIGN=[% sign %] -D "QSHIFT=[%shift%]" \
-		-D RANK=[%rank%] -D LOOPSIZE=[% loopsize diagram=$_ %] \
-		-c ../codegen/haggies-l1.in \
-		-t ../codegen/haggies-l1d.out \
-		$(addprefix -p,$(shell grep extrasymbols \
-			d[%$_%]h[%helicity%]l1.dat \
-			| sed 's/extrasymbols=//')) \
-		-o $@ -F $(shell $(FIND) $(FIND_OPT) . -name '$<')[%
-		@end @if %][%
 	   @select abbrev.level @case diagram %]
 abbrevd[%$_%]h[%helicity%].f90: d[%$_%]h[%helicity%]l1.abb
 	@echo Haggies is processing abbreviations for loop diagram [%$_

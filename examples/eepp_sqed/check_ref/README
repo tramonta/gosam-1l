@@ -7,7 +7,7 @@ m_pi from the reference momenta, mtau = model default).
   cd examples/eeppA_sqed/check_ref && python3 check_vp.py # e+e- -> pi+pi- A
 
 Both use the already compiled virtual/ libraries; parameters are set in
-check_ref.f90 before initgolem() (which runs ew_ren with them).
+check_ref.f90 before initgosam() (which runs ew_ren with them).
 
 What is compared:
   - photon-mass result = GoSam finite part at mu^2 = lambda^2
@@ -44,7 +44,7 @@ option
 The counterterm diagrams are not filtered (they use filter.lo).
 
   cd examples/eepp_sqed  && ../../build/bin/gosam.py eepp_novp.rc \
-       && make -C virtual_novp source compile        # python 2.7 in PATH
+       && make -C virtual_novp source compile
   cd examples/eeppA_sqed && ../../build/bin/gosam.py eeppA_novp.rc \
        && make -C virtual_novp source compile
   cd examples/eepp_sqed/check_ref  && make run NOVP=1

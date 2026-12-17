@@ -12,12 +12,11 @@
 \input lstform
 \input lstolp
 \input lstgosam
-\newcommand{\golemversion}{{1{.}0}}
-\newcommand{\golem}{{\tt GoSam}\xspace}
-%\newcommand{\golemv}[1][\golemversion]{{{\tt Golem}~\golemversion}\xspace}
-\newcommand{\golemv}[1][\golemversion]{{\tt GoSam}\xspace}
-\newcommand{\golemVC}{{\tt golem95}\xspace}
-\newcommand{\packagename}{{gosam-\golemversion}}
+\newcommand{\gosamversion}{{2{.}5}}
+\newcommand{\gosam}{{\tt GoSam}\xspace}
+%\newcommand{\gosamv}[1][\gosamversion]{{{\tt GoSam}~\gosamversion}\xspace}
+\newcommand{\gosamv}[1][\gosamversion]{{\tt GoSam}\xspace}
+\newcommand{\packagename}{{gosam-\gosamversion}}
 \newcommand{\hepforge}{{\sc HepForge}\xspace}
 
 \newcommand{\qgraf}{{\tt QGraf}\xspace}
@@ -34,7 +33,7 @@
 \newcommand{\pslash}[1][{}]{\ensuremath{\fmslash{p}_{#1}}}
 \newcommand{\kslash}[1][{}]{\ensuremath{\fmslash{k}_{#1}}}
 
-\title{\golemv Developer's Manual}
+\title{\gosamv Developer's Manual}
 \author{Thomas Reiter}
 \date{Version \today}
 
@@ -43,7 +42,7 @@
 \begin{document}
 \hypersetup{%
 	pdfborder={0 0 0},%
-	pdftitle={GoSam \golemversion{} Developer's Manual},%
+	pdftitle={GoSam \gosamversion{} Developer's Manual},%
 	pdfauthor={Thomas Reiter},%
 	pdfsubject={High Energy Physics/Higher Order Corrections},%
 	pdfkeywords={NLO, automatization},%
@@ -57,7 +56,7 @@
 
 \chapter{Introduction}
 \section{Overview}
-The \golem{} source code can be divided in three main parts:
+The \gosam{} source code can be divided in three main parts:
 \begin{itemize}
 \item A \python{} program controlling the first step of the code generation,
 \item \form{} code, most of which is part of the templates
@@ -69,7 +68,7 @@ Moreover there are few percent of the code not covered by the above list:
    code, there is no template for it.
 \item \haggies{} is written in Java. It is only included as a JAR file
    in the \texttt{haggies} subdirectory. The source code is not part of
-   \golem{}.
+   \gosam{}.
 \item The hand-written model files in the directory \texttt{models}
    contain \qgraf{} model files.
 \item The subdirectory \texttt{olp/templates} contains files written
@@ -84,7 +83,7 @@ template directory. Therefore this part of the code is discussed first.
 
 \chapter{The Template System}
 \section{Introduction}
-\golem{} introduces a template processor (sophisticated preprocessor)
+\gosam{} introduces a template processor (sophisticated preprocessor)
 to create another level of abstraction between the \python{} code and
 the generated code. The advantages of such a system are:
 \begin{itemize}
@@ -106,12 +105,12 @@ Unfortunately, there is no light without shadows:
 \section{The File \texttt{template.xml}}
 The template processor is written in \python{} and is controlled
 by a XML file, by default this is the file \texttt{templates/template.xml}
-in the \golem{} installation directory.
+in the \gosam{} installation directory.
 \attention The variable \texttt{templates} in the process input file
 can either be set to a XML file or to a directory which contains
 a file called \marginlabel{\texttt{template.xml}}\texttt{template.xml}.
 If the variable is set, that
-file is used instead of \golem{}'s \texttt{templates/template.xml}.
+file is used instead of \gosam{}'s \texttt{templates/template.xml}.
 This feature could be used to provide template directories for specific
 purposes.
 
@@ -165,7 +164,7 @@ file, where the definitions of a certain Python template class are used.
 \item[\texttt{arguments}] (optional) in combination with wildcard symbols
    in the \texttt{src} and \texttt{dest} arguments, this attribute contains
    a comma seperated list of names defined by an enclosing iterator.
-\item[\texttt{usedby}] (optional) indicates which component of \golem{}
+\item[\texttt{usedby}] (optional) indicates which component of \gosam{}
    is responsible for the translation. Currently the values \texttt{qgraf},
    and \texttt{olp}.
 \end{description}
@@ -212,9 +211,9 @@ Currently, only \texttt{helicities}, \texttt{crossings} and \texttt{loops} are d
 Only one of the \texttt{if-...} attributes should be specified:
 \begin{description}
 \item[\texttt{if-file}] possible values are \texttt{exists} and
-\texttt{generated}. If the value is \texttt{exists} \golem{} checks
+\texttt{generated}. If the value is \texttt{exists} \gosam{} checks
 whether or not the file is present in the current output directory.
-If the value is \texttt{generated} \golem{} checks whether it has
+If the value is \texttt{generated} \gosam{} checks whether it has
 generated this file already by an earlier statement during this run.
 \item[\texttt{if-extension}] the value is a comma separated list of
 extensions. The program checks if these extensions are activated.
@@ -252,7 +251,7 @@ case, a tag contains only a variable name, e.g.
 \end{lstlisting}
 In the output, the sequence \lit{[\%num\_legs\%]} is replaced by the
 actual number of external particles in the process.
-Any tag can have arguments. \golem{} distinguished positional arguments,
+Any tag can have arguments. \gosam{} distinguished positional arguments,
 i.e. arguments bound by the order in which they appear, and named
 arguments. As an example, consider the tag
 \begin{lstlisting}
@@ -307,7 +306,7 @@ Hello Wo[% ' some commentary %]rld!
 This sequence would simply produce \lit{Hello World!}.
 
 \subsection{Control Structures}
-The \golem{} template language knows XX different control structure:
+The \gosam{} template language knows XX different control structure:
 \begin{description}
 \item[\texttt{@if}] conditional evaluation based on a logical expression
 \item[\texttt{@select}] conditional evaluation based on the comparison
@@ -502,7 +501,7 @@ is introduced in the Fortran code and used in some other part of the code.
 
 Section~\ref{ssec:nlo-prefactors:01} describes what needs to be done in
 any case. The steps described here should be familiar to anybody seriously
-developing or extending \golem{}. The later subsections 
+developing or extending \gosam{}. The later subsections 
 \ref{ssec:nlo-prefactors:02} to \ref{ssec:nlo-prefactors:04} are intended
 for the more experienced and interested audience: they involve several
 levels of the templates and of the code but conversely are of lower
@@ -510,7 +509,7 @@ importance in daily business. Skipping them should not influence the
 understanding of the rest of the manual significantly.
 
 \subsection{Background}
-In the first public version of \golem{}, the results of the generated code
+In the first public version of \gosam{}, the results of the generated code
  were explained only for the case where the coupling constants
 $g_s$ and $e$ are set to one.
 The effects of setting these constants to any other value
@@ -630,7 +629,7 @@ through the routine \texttt{OLP\_Option}.
 
 The additional complication with respect to the previously modified
 files is the fact that \texttt{model.f90} is not generated directly
-by \golem{} but from the make files using \haggies{}. Therefore we
+by \gosam{} but from the make files using \haggies{}. Therefore we
 need to modify the file
 \texttt{templates/\hspace{0pt}codegen\hspace{0pt}/model.out}.
 
@@ -638,14 +637,14 @@ When looking at the file in the editor we recognize that the file
 starts with
 \lstset{language=[haggies]{gosamt}}
 \begin{lstlisting}
-%=$[$ ' vim:syntax=golem
+%=$[$ ' vim:syntax=gosam
 $]module     [$ process_name asprefix=\_ $]model
 \end{lstlisting}
 The first three digits \lit{\%=\$} change the markup format from
 \lit{[\% ... \%]} to \lit{[\$ ... \$]}. This is necessary because
 the former coincides to be the markup syntax of \haggies{}, too.
 By changing the markup syntax, the format with the percent signs
-is treated as plain text by \golem{}, only the format with the
+is treated as plain text by \gosam{}, only the format with the
 dollar signs is recognized as markup.
 
 In the subroutine \texttt{parseline} we localize the block staring
@@ -679,7 +678,7 @@ private :: nlo_prefactors
 After having the option \texttt{nlo\_prefactors} added to the
 \texttt{parseline} routine,
 it would be even more of a luxury for the user if he had the possibility
-to define already in the input file (i.e. before running \golem{}) what
+to define already in the input file (i.e. before running \gosam{}) what
 setting for \texttt{nlo\_prefactors} he would like to see in the file
 \texttt{config.f90}, without having to modify that file and without the
 need of setting the value at runtime. This can be achieved by adding
@@ -700,7 +699,7 @@ as we have not defined a default-value elsewhere. Leaving out the
 \texttt{default} argument would cause an error if the input file does
 not define \texttt{nlo\_prefactors}.
 
-At this level, \golem{} does not know anything about the existence of
+At this level, \gosam{} does not know anything about the existence of
 the template variable \texttt{nlo\_prefactors}; it is now a
 user-defined preprocessor variable which could be added to the input
 file by the user and would be passed through behind the scenes to any
@@ -724,7 +723,7 @@ In order to promote our user-defined variable to a built-in variable
 touching some lines of \python{} code is unavoidable. However, the
 required modifications are very small. The central location to define
 new built-in template variables (or \emph{properties}) is the file
-\texttt{src/\hspace{0pt}python/\hspace{0pt}golem/\hspace{0pt}%
+\texttt{src/\hspace{0pt}python/\hspace{0pt}gosam/\hspace{0pt}%
 properties.py}, where we have to proceed in two steps,
 \begin{enumerate}
 \item defining the new property and
@@ -783,13 +782,13 @@ integer :: nlo_prefactors = [% nlo_prefactors %]
 
 \subsection{Adding a Parameter to the Interactive Interface}
 \label{ssec:nlo-prefactors:04}
-Despite of its shadowy existence, the interactive mode of \golem{}
+Despite of its shadowy existence, the interactive mode of \gosam{}
 can be an interesting playground for trying out new features.
 The more it is important to add some extra level of luxury for our
 new option also there.
 
 After having added the variable to \texttt{properties.py} it is already
-automatically added to the list of tab-completions in \golem{}'s interactive
+automatically added to the list of tab-completions in \gosam{}'s interactive
 mode, which is started by running \texttt{gosam -i}.
 Typing \lit{nlo} at the prompt followed by hitting the \lit{Tab} key is
 enough to trigger the auto-completion, and the input line now reads
@@ -798,12 +797,12 @@ again, however, does not help us in remembering the set of allowed variables.
 What we would like to have is the auto-completion printing the list of
 valid options to the screen. In order to enable this feature, we simply
 edit the \python{} file
-\texttt{src/\hspace{0pt}python/\hspace{0pt}golem/\hspace{0pt}%
+\texttt{src/\hspace{0pt}python/\hspace{0pt}gosam/\hspace{0pt}%
 shell.py}. In the \texttt{\_\_init\_\_} function of the class
-\texttt{GolemShell} we find an assignment to
-\texttt{self.golem\_follow\_set}, where we add the entry:
+\texttt{GoSamShell} we find an assignment to
+\texttt{self.gosam\_follow\_set}, where we add the entry:
 \begin{lstlisting}[language=Python]
-str(golem.properties.config_nlo_prefactors):
+str(gosam.properties.config_nlo_prefactors):
    ["0", "1", "2"],
 \end{lstlisting}
 That's all, we are done!
@@ -812,7 +811,7 @@ That's all, we are done!
 This section describes a \emph{project} rather than an example:
 we are not only going to modify the generated code but also the
 structure of the numerators. This is a good example for everybody who
-wants to dig deeper in the code structure of \golem{}.
+wants to dig deeper in the code structure of \gosam{}.
 The reader will have to learn about \form{} and \haggies{} as we are going
 to extend the list of symbols that can appear in an expression.
 Less emphasis is on the Fortran part of the code: here we will only add
@@ -820,7 +819,7 @@ the code to initialize the numerical representation of the polarisation
 vectors.
 
 \subsection{Background}
-When \golem{} generates an expression for each diagram the wave functions
+When \gosam{} generates an expression for each diagram the wave functions
 (spinors, polarisation vectors, \dots) are replaced at the algebraic
 level by a helicity projection. Besides all advantages of such an approach
 there is one big draw-back: for amplitudes with many external gauge bosons
@@ -945,7 +944,7 @@ with dozens of such if-statements spread around all your template files.
 The recommendation therefore is to introduce an internal variable
 with each new extension. This is not much more difficult than the
 if statement before. In the file
-\texttt{src/\hspace{0pt}python/\hspace{0pt}golem/\hspace{0pt}properties.py},
+\texttt{src/\hspace{0pt}python/\hspace{0pt}gosam/\hspace{0pt}properties.py},
 we need to add two lines to the function \texttt{setInternals}.
 First of all, we add \texttt{"\_\_NUMPOLVEC\_\_"} to the list of internals
 \begin{lstlisting}[language=Python]
@@ -987,7 +986,7 @@ numpolvec    --- evaluate polarisation vectors numerically
 \end{verbatim}
 and the optional argument \texttt{options} in the constructor
 \texttt{Property} is extended by the additional entry
-\texttt{"numpolvec"} -- otherwise \golem{} would spit out a warning
+\texttt{"numpolvec"} -- otherwise \gosam{} would spit out a warning
 every time it encounters the `unknown' extension \texttt{numpolvec}.
 
 The first obstacle is take now: the user can add the extension
@@ -1141,7 +1140,7 @@ and \texttt{EXTERNAL} and also in the relevant routines like
 
 \section{Predefined Symbols}
 All symbols which are defined in the list of properties
-in \texttt{golem.properties} are read from the process card and
+in \texttt{gosam.properties} are read from the process card and
 made available in any template. Furthermore, the following symbols
 are set up while the input file is processed.
 \begin{description}
@@ -1340,9 +1339,9 @@ Additional options influencing the way symbols are looked up are the following:
    rather than presence. The optional argument \texttt{require}
    defines how the checks for the single extensions should be combined
    to an end result.
-\item[\texttt{golem\_path} {[\synt{arg$_1$} \ldots \synt{arg$_n$}]} $\to$
+\item[\texttt{gosam\_path} {[\synt{arg$_1$} \ldots \synt{arg$_n$}]} $\to$
    \synt{string}]
-   Returns the \golem{} installation path. The arguments are appended to
+   Returns the \gosam{} installation path. The arguments are appended to
    the path using the current path seperator (Linux: \lit{/}).
 \item[\texttt{include} \synt{file-name}] Includes another template file
    at this position. The \synt{file-name} is interpreted relative to the
@@ -1421,7 +1420,7 @@ File generated [% time_stamp
 File generated 23 01 2012
 \end{lstlisting}
 \item[\texttt{user\_name} $\to$ \synt{string}]
-   Returns the login name of the user running \golem{}.
+   Returns the login name of the user running \gosam{}.
 \item[\texttt{version\_newer} \synt{version$_1$} \synt{version$_2$}
    $\to$ \synt{logical}]
    Returns whether \synt{version$_1$} denotes a newer version than
@@ -1525,29 +1524,6 @@ LDFLAGS=[%
    is pressend the loop is repeated as long as the counter is less or equal
    than \synt{to}. The symbols \lit{is\_first} and \lit{is\_last} are
    defined with their usual meaning.
-\item[\texttt{tens\_rec\_info} \synt{rank} {[\texttt{dim=}\synt{dim}]}
-   {[\texttt{shift\_args=}\synt{shift}]}]
-   Further optional arguments are \texttt{coeff=}\synt{coeff},
-   \texttt{args=}\synt{args},
-   \texttt{symmetry=}\synt{symmetry},
-   \texttt{sign=}\synt{sign},
-   \texttt{k=}\synt{k},
-   \texttt{i=}\synt{i}; they all have their name as default value.
-
-   This iterator loops over all coefficients needed for tensorial
-   reconstruction of rank \synt{rank}.
-
-   Example:
-\begin{lstlisting}
-[%
-@for tens_rec_info rk shift_args=1 %]
-coeffs%c[% coeff %][%
-   @select coeff @case 0 %][%
-   @else %]([%k%],[%i%])[%
-   @end @select %] = ([%sign%]) * derivative([%
-      args %]) / [% symmetry %].d0[%
-@end @for %]
-\end{lstlisting}
 \end{description}
 %---------------------------------------------------------------------
 \subsection{Environments}
@@ -1599,7 +1575,7 @@ print*, [%
 \end{lstlisting}
    The argument \synt{path} may be \lit{process} (denoting the process path),
    \lit{templates} (denoting the template path),
-   \lit{golem} (denoting the \golem{} installation path) or
+   \lit{gosam} (denoting the \gosam{} installation path) or
    a relative or absolute path name. The arguments \synt{pattern} and
    \synt{replacement} can be used to replace part of the file name
    depending on the value of a currently defined symbol, e.g.

@@ -4,7 +4,7 @@ CFLAGS=$(shell sh ../virtual/config.sh -cflags)
 LDFLAGS=$(shell sh ../virtual/config.sh -libs)
 DEPS=$(shell sh ../virtual/config.sh -deps)
 
-OBJECTS=test.o analytic.o
+OBJECTS=test.o
 
 .PHONY: compile test clean
 
@@ -26,4 +26,3 @@ clean:
 	rm -rf test.log bad.points output.dat fort.*
 	rm -rf *.mod *.o
 
-test.o: analytic.o

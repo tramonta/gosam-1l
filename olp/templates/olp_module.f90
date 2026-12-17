@@ -21,7 +21,7 @@ contains
    @end @if %]")
       use, intrinsic :: iso_c_binding[%
       @for subprocesses %]
-      use [%$_%]_matrix, only: [%$_%]_initgolem => initgolem
+      use [%$_%]_matrix, only: [%$_%]_initgosam => initgosam
       use [%$_%]_config, only: [%$_%]_PSP_rescue => PSP_rescue, &
            & [%$_%]_PSP_verbosity => PSP_verbosity, &
            & [%$_%]_PSP_chk_th1 => PSP_chk_th1, &
@@ -46,11 +46,7 @@ contains
 
       integer :: l, ferr
       character(len=128) :: line_buf
-      character(len=9) :: kw[%
-      @if extension golem95 %]
-      integer :: PSP_verbosity, PSP_chk_th1, PSP_chk_th2, PSP_chk_th3, PSP_chk_kfactor
-      logical :: PSP_rescue[%
-      @end @if %]
+      character(len=9) :: kw
 
       ierr = 1
       l = strlen(contract_file_name)
@@ -106,20 +102,20 @@ contains
       @if internal OLP_BADPTSFILE_NUMBERING %]
       if(stage.lt.0) then[%
          @for subprocesses %]
-         call [%$_%]_initgolem([%
+         call [%$_%]_initgosam([%
          @if is_first %].true.[% @else %].false.[%
          @end @if %])[%
          @end @for %]
       else[%
          @for subprocesses %]
-         call [%$_%]_initgolem([%
+         call [%$_%]_initgosam([%
          @if is_first %].true.[% @else %].false.[%
          @end @if %],stage,rndseed)[%
          @end @for %]
       end if[%
       @else %][%
       @for subprocesses %]
-      call [%$_%]_initgolem([%
+      call [%$_%]_initgosam([%
          @if is_first %].true.[% @else %].false.[%
          @end @if %])[%
       @end @for %][%
@@ -165,8 +161,8 @@ contains
    write(rev,'(Z7)')  gosamrevision
 
    msg = new_line('C')//'Please cite the following references when using this program:'//&
-        &new_line('C')//'Peraro:2014cba, Mastrolia:2012bu, '//&
-        &'Mastrolia:2010nb, Guillet:2013msa, Cullen:2011kv, Cullen:2014yla'
+        &new_line('C')//'Chiesa:2015mya, GoSam:2014iqq, Cullen:2011ac, '//&
+        &'Peraro:2014cba, Mastrolia:2012bu, Mastrolia:2010nb'
 
    call strncpy(olp_name, c_char_'GoSam-'//ver1//'.'//ver2//C_NULL_CHAR, &
         len(c_char_'GoSam-'//ver1//'.'//ver2//C_NULL_CHAR,kind=c_size_t))
@@ -450,11 +446,11 @@ contains
    @end @if %]")
       use, intrinsic :: iso_c_binding[%
       @for subprocesses %]
-      use [%$_%]_matrix, only: [%$_%]_exitgolem => exitgolem[%
+      use [%$_%]_matrix, only: [%$_%]_exitgosam => exitgosam[%
       @end @for %]
       implicit none[%
       @for subprocesses %]
-      call [%$_%]_exitgolem([%
+      call [%$_%]_exitgosam([%
       @if is_last %].true.[% @else %].false.[%
       @end @if %])[%
       @end @for %]
@@ -530,9 +526,6 @@ contains
       use [% sp.$_ %]_kinematics, only: boost_to_cms
       use [% cr.$_ %]_matrix, only: samplitude, OLP_spin_correlated_lo2, OLP_color_correlated[%
       @if eval olp.correctiontype .eq. 'EW' %], ir_subtraction [% @end @if %][%
-      @if extension golem95 %]
-      use [% sp.$_%]_groups, only: tear_down_golem95[%
-      @end @if %][%
       @if extension ninja %]
       use [% sp.$_%]_groups, only: ninja_exit[%
       @end @if %]
@@ -626,9 +619,6 @@ contains
       @case 1 %][%
       @else %], h[%
       @end @select %])[%
-      @end @if %][%
-      @if extension golem95 %]
-      call tear_down_golem95()[%
       @end @if %][%
       @end @if %][%
       @if extension ninja %]

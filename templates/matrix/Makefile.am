@@ -1,6 +1,6 @@
 noinst_PROGRAMS=test
-noinst_LTLIBRARIES=libgolem_process[% process_name assuffix=\_ %]_matrix.la
-libgolem_process[% process_name assuffix=\_ %]_matrix_la_SOURCES= matrix.f90[%
+noinst_LTLIBRARIES=libgosam_process[% process_name assuffix=\_ %]_matrix.la
+libgosam_process[% process_name assuffix=\_ %]_matrix_la_SOURCES= matrix.f90[%
 @for crossings %] \
 	[% $_ asprefix=\_ %]matrix.f90[%
 @end @for crossings %]
@@ -11,24 +11,24 @@ nodist_pkginclude_HEADERS= [% process_name asprefix=\_ %]matrix.mod[%
 
 test_SOURCES=test.f90
 test_LDADD=\
-   $(builddir)/../matrix/libgolem_process[%
+   $(builddir)/../matrix/libgosam_process[%
       process_name assuffix=\_ %]_matrix.la[%
 @for helicities generated %] \
-   $(builddir)/../helicity[% helicity %]/libgolem_process[%
+   $(builddir)/../helicity[% helicity %]/libgosam_process[%
       process_name assuffix=\_ %]_helicity[% helicity %].la[%
 @end @for helicities %][%
 @if helsum %] \
-   $(builddir)/../sum/libgolem_process[%
+   $(builddir)/../sum/libgosam_process[%
       process_name assuffix=\_ %]_sum.la[%
 @end @if %] \
-   $(builddir)/../common/libgolem_process[%
+   $(builddir)/../common/libgosam_process[%
       process_name assuffix=\_ %]_common.la \
-   $(GOLEM_CONFIG_LDFLAGS)
+   $(GOSAM_CONFIG_LDFLAGS)
 
 CLEANFILES=$(nodist_pkginclude_HEADERS)
 ACLOCAL_AMFLAGS=-I m4
 
-AM_FCFLAGS=$(GOLEM_CONFIG_FCFLAGS) -I../common[%
+AM_FCFLAGS=$(GOSAM_CONFIG_FCFLAGS) -I../common[%
    @for helicities generated %] \
 	   -I../helicity[%helicity%][%
    @end @for %][%

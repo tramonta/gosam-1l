@@ -3,10 +3,10 @@ prefix=@prefix@
 exec_prefix=@exec_prefix@
 
 FC=@FC@
-LDFLAGS=" @GOLEM_CONFIG_LDFLAGS@"
-CFLAGS=" @GOLEM_CONFIG_FCFLAGS@"
+LDFLAGS=" @GOSAM_CONFIG_LDFLAGS@"
+CFLAGS=" @GOSAM_CONFIG_FCFLAGS@"
 
-PROCESS_LDFLAGS=" -L@libdir@ -lgolem_process[% process_name assuffix=\_ %]"
+PROCESS_LDFLAGS=" -L@libdir@ -lgosam_process[% process_name assuffix=\_ %]"
 PROCESS_CFLAGS=" -I@includedir@/@PACKAGE@"
 
 while [ $# -gt 0 ]; do

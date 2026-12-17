@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#!/usr/bin/env python3
 
 import sys
 import os
@@ -85,7 +85,7 @@ acc_max=getdata(datfilename)['diagram_terms']
 
 # catch the case that acc_max is zero
 if acc_max == '0':
-	acc_max = 1
+        acc_max = 1
 
 
 #print "--------------------"
@@ -125,22 +125,22 @@ abb_chunks = []
 line_counter = 0
 routine_counter = 0
 for abb_line in outdict['Abbreviations'].split("\n"):
-	abbfile.write(abb_line + "\n")
-	line_counter += 1
-	if line_counter >= [% abbrev.limit %]: # abbrev.limit = [% abbrev.limit %]
-		routine_counter += 1
-		line_counter = 0
-		abbfile.write('      call init_abbrev_%i()\n' % routine_counter)
-		abbfile.write('   end subroutine\n')
-		abbfile.write('   subroutine init_abbrev_%i()\n' % routine_counter)
-		abbfile.write('      use [% process_name asprefix=\_ %]config, only: deltaOS, &\n')
-		abbfile.write('     &    logfile, debug_nlo_diagrams\n')
-		abbfile.write('      use [% process_name asprefix=\_ %]kinematics\n')
-		abbfile.write('      use [% process_name asprefix=\_ %]model\n')
-		abbfile.write('      use [% process_name asprefix=\_ %]color, only: TR\n')
-		abbfile.write('      use [% process_name asprefix=\_ %]globalsl1, only: epspow\n')
-		abbfile.write('      implicit none\n')
-		abbfile.write('\n')[%
+        abbfile.write(abb_line + "\n")
+        line_counter += 1
+        if line_counter >= [% abbrev.limit %]: # abbrev.limit = [% abbrev.limit %]
+                routine_counter += 1
+                line_counter = 0
+                abbfile.write('      call init_abbrev_%i()\n' % routine_counter)
+                abbfile.write('   end subroutine\n')
+                abbfile.write('   subroutine init_abbrev_%i()\n' % routine_counter)
+                abbfile.write('      use [% process_name asprefix=\_ %]config, only: deltaOS, &\n')
+                abbfile.write('     &    logfile, debug_nlo_diagrams\n')
+                abbfile.write('      use [% process_name asprefix=\_ %]kinematics\n')
+                abbfile.write('      use [% process_name asprefix=\_ %]model\n')
+                abbfile.write('      use [% process_name asprefix=\_ %]color, only: TR\n')
+                abbfile.write('      use [% process_name asprefix=\_ %]globalsl1, only: epspow\n')
+                abbfile.write('      implicit none\n')
+                abbfile.write('\n')[%
 @else %]
 abbfile.write(outdict['Abbreviations'])[%
 @end @if %]
@@ -171,9 +171,6 @@ f90file.write('\n')
 f90file.write('   complex(ki), parameter :: i_ = (0.0_ki, 1.0_ki)\n')[%
 @if extension samurai %]
 f90file.write('   public :: numerator_samurai\n')[%
-@end @if %][%
-@if extension golem95 %]
-f90file.write('   public :: numerator_golem95\n')[%
 @end @if %][%
 @if extension ninja %]
 f90file.write('   public :: numerator_ninja\n')[%
@@ -249,40 +246,6 @@ f90file.write('      d'+diag+' = (cond(epspow.eq.0,brack_1,Q,mu2))\n')
 f90file.write('      numerator = cmplx(real(d'+diag+', ki), aimag(d'+diag+'), ki_sam)\n')
 f90file.write('   end function numerator_samurai\n')
 f90file.write('   !------#] function numerator_samurai:\n')[%
-@end @if %][%
-@if extension golem95 %]
-f90file.write('   !------#[ function numerator_golem95:\n')
-f90file.write('   function numerator_golem95(Q_ext, mu2_ext) result(numerator)\n')
-f90file.write('      use precision_golem, only: ki_gol => ki\n')
-f90file.write('      use [% process_name asprefix=\_ %]globalsl1, only: epspow\n')
-f90file.write('      use [% process_name asprefix=\_ %]kinematics\n')
-f90file.write('      use [% process_name asprefix=\_ %]abbrevd'+diag[% @if helsum %][% @else %]+'h'+heli[% @end @if %]+'\n')
-f90file.write('      implicit none\n')
-f90file.write('\n')
-f90file.write('      real(ki_gol), dimension(0:3), intent(in) :: Q_ext\n')
-f90file.write('      real(ki_gol), intent(in) :: mu2_ext\n')
-f90file.write('      complex(ki_gol) :: numerator\n')
-f90file.write('      complex(ki) :: d'+diag+'\n')
-f90file.write('\n')
-f90file.write('      ! The Q that goes into the diagram\n')
-f90file.write('      complex(ki), dimension(4) :: Q\n')
-f90file.write('      complex(ki) :: mu2\n')
-if qshift=='0':
-    f90file.write('      Q(:)  =cmplx(real('+qsign+'Q_ext(:),  ki_gol), 0.0_ki_gol, ki)\n')
-else:
-    f90file.write('      real(ki), dimension(4) :: qshift\n')
-    f90file.write('\n')
-    f90file.write('      qshift = '+qshift+'\n')
-    f90file.write('      Q(:)  =cmplx(real('+qsign+'Q_ext(:)  -qshift(:),  ki_gol), 0.0_ki_gol, ki)\n')[%
-@select r2
-@case implicit %]
-f90file.write('      mu2  = cmplx(real(mu2_ext, ki), 0.0_ki, ki)\n')[%
-@end @select %]
-f90file.write('      d'+diag+' = 0.0_ki\n')
-f90file.write('      d'+diag+' = (cond(epspow.eq.0,brack_1,Q,mu2))\n')
-f90file.write('      numerator = cmplx(real(d'+diag+', ki), aimag(d'+diag+'), ki_gol)\n')
-f90file.write('   end function numerator_golem95\n')
-f90file.write('   !------#] function numerator_golem95:\n')[%
 @end @if %]
 [%
 @if extension ninja %]

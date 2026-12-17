@@ -1,4 +1,4 @@
-[% ' vim: syntax=golem
+[% ' vim: syntax=gosam
  %]module     [% process_name asprefix=\_ %]diagramsh[%helicity%]l0[%
    @if fr5 %]fr5[%
    @end @if %]

@@ -12,7 +12,7 @@ in=11,-11
 out=phip,phim
 # powers of the coupling in the amplitude: e^2 at LO, e^4 at one loop
 order=gw,2,4
-# by name: the model is installed with GoSam (share/golem/models);
+# by name: the model is installed with GoSam (share/gosam/models);
 # the name sqed_ct also switches on its counterterms
 model=sqed_ct
 # no self-energies on external legs (their effect is in the counterterm
@@ -22,4 +22,3 @@ qgraf.options=onshell,notadpole
 zero=
 # keep e: the default one= is empty already, written here for clarity
 one=
-reduction_programs=ninja,golem95
